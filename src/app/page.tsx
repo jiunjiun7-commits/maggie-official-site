@@ -64,6 +64,9 @@ const SERVICES = [
   }
 ];
 
+/** 合作流程區塊暫時下架，要恢復改成 true。 */
+const SHOW_FLOW: boolean = false;
+
 const FLOW = [
   "線上預約或 LINE 說明需求",
   "需求釐清與稅務／預算試算",
@@ -414,17 +417,19 @@ export default async function HomePage() {
               ))}
             </div>
 
-            <div className="flow">
-              <h3 className="flow__title">合作流程</h3>
-              <ol className="flow__list">
-                {FLOW.map((step, i) => (
-                  <li key={step}>
-                    <span>{String(i + 1).padStart(2, "0")}</span>
-                    {step}
-                  </li>
-                ))}
-              </ol>
-            </div>
+            {SHOW_FLOW ? (
+              <div className="flow">
+                <h3 className="flow__title">合作流程</h3>
+                <ol className="flow__list">
+                  {FLOW.map((step, i) => (
+                    <li key={step}>
+                      <span>{String(i + 1).padStart(2, "0")}</span>
+                      {step}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ) : null}
           </div>
         </section>
 
