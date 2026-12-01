@@ -190,7 +190,8 @@ export default async function HomePage() {
             <div className="hero__text">
               <p className="eyebrow">高雄市 鼓山‧左營‧三民｜專營美術館 ‧ 農十六</p>
               <h1>
-                房仲沒有崩潰，<span className="hl">林俞君</span>還在帶看
+                <span className="nowrap">房仲媽媽沒有崩潰，</span><wbr />
+                <span className="nowrap"><span className="hl">林俞君</span>還在帶看</span>
               </h1>
               <p className="lede">
                 我是 <strong>林俞君 Maggie</strong>，永義房屋經理。

@@ -82,6 +82,7 @@ p:last-child{ margin-bottom:0; }
 .eyebrow--light{ color:var(--yongyi-BALLET); }
 
 .hl{ color:var(--yongyi-LIPSTICK); }
+.nowrap{ display:inline-block; }
 
 .btn{
   display:inline-flex; align-items:center; justify-content:center; gap:8px;
