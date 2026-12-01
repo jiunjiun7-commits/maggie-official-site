@@ -1,0 +1,148 @@
+.vid-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--navy-700);
+  border-radius: 10px;
+  background: var(--navy-900);
+}
+
+.vid-panel label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.vid-panel input:not([type="checkbox"]) {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--navy-700);
+  border-radius: 6px;
+  background: var(--navy-950);
+  color: inherit;
+  font: inherit;
+}
+
+.vid-panel .vid-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.vid-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+  align-items: start;
+}
+
+.vid-order {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.vid-order button,
+.vid-cover button {
+  margin-left: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--navy-700);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.vid-order button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.vid-cover img {
+  display: block;
+  width: 130px;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.vid-cover button {
+  margin-left: 0;
+}
+
+.vid-message {
+  margin: 0 0 14px;
+  color: var(--gold-400);
+}
+
+.vid-preview {
+  margin-bottom: 16px;
+}
+
+.vid-preview__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: baseline;
+}
+
+.vid-preview__head span {
+  font-size: 0.82rem;
+  opacity: 0.7;
+}
+
+.vid-preview__row {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  padding: 18px;
+  border-radius: 8px;
+  background: #0b0b0c;
+}
+
+.vid-preview__row[data-off="true"] {
+  opacity: 0.4;
+}
+
+.vid-preview__row figure {
+  width: 96px;
+  margin: 0;
+  text-align: center;
+}
+
+.vid-preview__row figcaption {
+  margin-bottom: 6px;
+  color: var(--gold-400);
+  font-size: 0.78rem;
+}
+
+.vid-preview__card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border: 1px solid rgba(224, 197, 131, 0.35);
+  border-radius: 8px;
+  background: linear-gradient(165deg, #26231b, #121214);
+  font-size: 0.72rem;
+  opacity: 0.9;
+}
+
+.vid-preview__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vid-preview__row small {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.72rem;
+  opacity: 0.75;
+}

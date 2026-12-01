@@ -12,7 +12,8 @@ export const config = {
     "/api/appointments/:path*",
     "/api/sellers/:path*",
     "/api/ig-growth/:path*",
-    "/api/market-radar/:path*"
+    "/api/market-radar/:path*",
+    "/api/home-videos/:path*"
   ]
 };
 

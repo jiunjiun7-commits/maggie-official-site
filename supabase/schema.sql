@@ -1183,3 +1183,21 @@ alter table seller_reports add column if not exists sales_snapshot jsonb not nul
 
 -- 期初累積值：導入系統前已累積的帶看組數。
 alter table sellers add column if not exists baseline_viewings int not null default 0;
+
+-- ==========================================================================
+-- 首頁 IG 精選影音（後台「IG影音管理」）
+-- 只有一列設定（id = 1）：開關、標題、三個欄位。封面圖放公開的 Storage bucket。
+-- ==========================================================================
+create table if not exists home_video_settings (
+  id int primary key check (id = 1),
+  data jsonb not null,
+  updated_at timestamptz not null default now()
+);
+
+alter table home_video_settings enable row level security;
+
+grant select, insert, update on public.home_video_settings to service_role;
+
+insert into storage.buckets (id, name, public)
+values ('home-video-covers', 'home-video-covers', true)
+on conflict (id) do nothing;

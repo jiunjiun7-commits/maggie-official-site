@@ -870,3 +870,43 @@ a.contact__v:hover{ color:var(--yongyi-CERISE); text-decoration:underline; }
   .qrdock__toggle{ transition:none; }
   .qrdock__panel{ animation:none; }
 }
+
+/* ---------- 首頁精選影音（手機版暫不顯示） ---------- */
+.hv{ padding:clamp(48px,5vw,72px) 0; }
+.hv__head{ text-align:center; margin-bottom:28px; }
+.hv__head .section__title{ margin-bottom:10px; }
+.hv__sub{ color:#B9B6AE; margin:0; }
+.hv__grid{ display:flex; justify-content:center; gap:clamp(20px,3vw,40px); }
+.hv__item{ width:200px; text-align:center; }
+.hv__name{ font-size:.95rem; color:var(--gold-soft); margin:0 0 12px; letter-spacing:.08em; }
+.hv__card{
+  position:relative; display:flex; align-items:center; justify-content:center;
+  width:100%; aspect-ratio:9/16; padding:0; overflow:hidden; cursor:pointer;
+  border:1px solid rgba(224,197,131,.35); border-radius:14px;
+  background:linear-gradient(165deg,#26231b 0%,#121214 100%); color:inherit; font:inherit;
+  transition:transform .3s var(--ease), border-color .3s;
+}
+.hv__card:disabled{ cursor:default; }
+.hv__card:not(:disabled):hover{ transform:translateY(-6px); border-color:var(--gold); }
+.hv__card img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.hv__play{
+  position:relative; display:flex; align-items:center; justify-content:center;
+  width:48px; height:48px; padding-left:4px; border-radius:50%;
+  background:rgba(11,11,12,.62); border:1px solid var(--gold); color:var(--gold-soft); font-size:1.1rem;
+}
+.hv__soon{ position:relative; color:#8A8A92; font-size:.9rem; letter-spacing:.2em; }
+.hv__soon--tag{ position:absolute; bottom:14px; left:50%; transform:translateX(-50%); padding:4px 12px; border-radius:99px; background:rgba(11,11,12,.7); color:#D9D6CE; font-size:.78rem; white-space:nowrap; }
+.hv__title{ margin:12px 0 0; font-size:.86rem; color:#D9D6CE; }
+.hv__modal{
+  position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center;
+  background:rgba(0,0,0,.82); padding:24px;
+}
+.hv__dialog{ position:relative; display:flex; flex-direction:column; gap:12px; width:min(380px,100%); }
+.hv__dialog iframe{ width:100%; height:min(680px,calc(100vh - 150px)); border:0; border-radius:12px; background:#fff; }
+.hv__close{
+  position:absolute; top:0; right:-52px; width:40px; height:40px; border-radius:50%;
+  border:1px solid rgba(255,255,255,.4); background:transparent; color:#fff; font-size:1.4rem; cursor:pointer;
+}
+@media (max-width:880px){
+  .hv{ display:none; }
+}

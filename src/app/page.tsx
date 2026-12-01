@@ -8,6 +8,8 @@ import SiteInteractions from "@/app/_components/SiteInteractions";
 import SocialQrDock from "@/app/_components/SocialQrDock";
 import { MILESTONES } from "@/lib/milestones";
 import AreaMap from "./_components/AreaMap";
+import HomeVideos from "./_components/HomeVideos";
+import { getHomeVideos } from "@/lib/home-video-store";
 import { BRAND, PROFILE } from "@/lib/profile";
 import { REVIEWS } from "@/lib/reviews";
 import { buildSocialQrList } from "@/lib/social-qr";
@@ -153,6 +155,7 @@ function ShieldCheckIcon() {
 export default async function HomePage() {
   const socialQrItems = await buildSocialQrList(PROFILE.social);
   const visitStats = await recordVisitAndGetStats();
+  const homeVideos = await getHomeVideos();
 
   return (
     <>
@@ -303,6 +306,9 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* ===== 精選影音（後台開啟才顯示，目前僅電腦版） ===== */}
+        <HomeVideos settings={homeVideos} />
 
         {/* ===== 2. 服務區域 ===== */}
         <section className="section" id="area">
