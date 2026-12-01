@@ -307,6 +307,18 @@ p:last-child{ margin-bottom:0; }
 .area-intro p{ margin-bottom:.7em; }
 .area-intro p:last-child{ margin-bottom:0; }
 
+/* ---------- 服務區域：文字旁的高雄地圖 ---------- */
+.area-top{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,4vw,56px); align-items:stretch; }
+.area-map{
+  position:relative; isolation:isolate; min-height:420px;
+  border:1px solid rgba(0,0,0,.08); border-radius:14px; overflow:hidden;
+}
+.area-map .leaflet-tooltip{ font-weight:700; font-size:.8rem; padding:3px 8px; }
+@media (max-width:880px){
+  .area-top{ grid-template-columns:1fr; }
+  .area-map{ min-height:320px; }
+}
+
 /* ---------- 服務區域：橫向浮動輪播 ---------- */
 .area-carousel{
   position:relative; display:flex; align-items:center; gap:14px;

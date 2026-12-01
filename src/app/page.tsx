@@ -7,6 +7,7 @@ import ReviewMarquee from "@/app/_components/ReviewMarquee";
 import SiteInteractions from "@/app/_components/SiteInteractions";
 import SocialQrDock from "@/app/_components/SocialQrDock";
 import { MILESTONES } from "@/lib/milestones";
+import AreaMap from "./_components/AreaMap";
 import { BRAND, PROFILE } from "@/lib/profile";
 import { REVIEWS } from "@/lib/reviews";
 import { buildSocialQrList } from "@/lib/social-qr";
@@ -28,13 +29,13 @@ const LINE_URL = PROFILE.social.line;
 const TEL_URL = `tel:${PROFILE.phoneRaw}`;
 
 const AREAS = [
-  { name: "農十六", tag: "高雄指標重劃區" },
-  { name: "美術館特區", tag: "藝文綠意宅區" },
-  { name: "瑞豐巨蛋", tag: "巨蛋捷運生活圈" },
-  { name: "中都重劃區", tag: "愛河畔新興宅區" },
-  { name: "左營高鐵", tag: "雙鐵共構樞紐" },
-  { name: "文山特區", tag: "捷運學區純住宅" },
-  { name: "亞洲新灣", tag: "高雄門戶新地標" }
+  { name: "農十六", tag: "高雄指標重劃區", lat: 22.6578, lng: 120.2980, side: "bottom", core: true },
+  { name: "美術館特區", tag: "藝文綠意宅區", lat: 22.6565, lng: 120.2862, side: "left", core: true },
+  { name: "瑞豐巨蛋", tag: "巨蛋捷運生活圈", lat: 22.6662, lng: 120.2995, side: "right" },
+  { name: "中都重劃區", tag: "愛河畔新興宅區", lat: 22.6464, lng: 120.2858, side: "left" },
+  { name: "左營高鐵", tag: "雙鐵共構樞紐", lat: 22.6871, lng: 120.3077, side: "right" },
+  { name: "文山特區", tag: "捷運學區純住宅", lat: 22.6403, lng: 120.3539, side: "bottom" },
+  { name: "亞洲新灣", tag: "高雄門戶新地標", lat: 22.6101, lng: 120.2980, side: "right" }
 ];
 
 const SERVICES = [
@@ -306,12 +307,17 @@ export default async function HomePage() {
         {/* ===== 2. 服務區域 ===== */}
         <section className="section" id="area">
           <div className="wrap">
-            <p className="eyebrow">Service Area</p>
-            <h2 className="section__title">我服務的區塊</h2>
-            <div className="section__sub area-intro">
-              <p>漂亮的房子、成熟的生活圈，每個人都喜歡。</p>
-              <p>但我相信，真正重要的不是哪一個區域，而是哪一個地方最適合您的生活。</p>
-              <p>因此除了深耕核心商圈，只要您有需求，我都願意陪您走遍大高雄，一起找到最適合的家！</p>
+            <div className="area-top">
+              <div>
+                <p className="eyebrow">Service Area</p>
+                <h2 className="section__title">我服務的區塊</h2>
+                <div className="section__sub area-intro">
+                  <p>漂亮的房子、成熟的生活圈，每個人都喜歡。</p>
+                  <p>但我相信，真正重要的不是哪一個區域，而是哪一個地方最適合您的生活。</p>
+                  <p>因此除了深耕核心商圈，只要您有需求，我都願意陪您走遍大高雄，一起找到最適合的家！</p>
+                </div>
+              </div>
+              <AreaMap areas={AREAS} />
             </div>
 
             <AreaCarousel areas={AREAS} />
