@@ -1,6 +1,6 @@
 import Link from "next/link";
 import ProjectCard from "@/app/_components/ProjectCard";
-import { PROJECT_DISCLAIMER, type Project } from "@/lib/projects";
+import { PROJECT_COPY, PROJECT_DISCLAIMER, type Project } from "@/lib/projects";
 
 /**
  * 首頁「專業服務實錄」精選。沒有精選文章時整塊不出現。
@@ -13,16 +13,20 @@ export default function HomeProjects({ projects }: { projects: Project[] }) {
       <div className="wrap">
         <div className="pj-home__head">
           <div>
-            <p className="eyebrow">Projects</p>
-            <h2 className="section__title">專業服務實錄</h2>
-            <p className="pj-home__sub">每一個專案，我都親自參與。從市場調查、銷售規劃到交屋後的服務，這裡記錄我做過的事。</p>
+            <p className="eyebrow">{PROJECT_COPY.eyebrow}</p>
+            <h2 className="section__title">{PROJECT_COPY.title}</h2>
+            <p className="pj-tagline">{PROJECT_COPY.tagline}</p>
+            <p className="pj-home__sub">{PROJECT_COPY.intro}</p>
           </div>
           <Link className="btn btn--ghost pj-home__all" href="/projects">查看全部專案 <span aria-hidden="true">→</span></Link>
         </div>
         <div className="pj-grid">
           {projects.map((project) => <ProjectCard key={project.id} project={project} />)}
         </div>
-        <p className="pj-disclaimer">{PROJECT_DISCLAIMER}</p>
+        <div className="pj-foot">
+          <p className="pj-closing">{PROJECT_COPY.closing}</p>
+          <p className="pj-disclaimer">{PROJECT_DISCLAIMER}</p>
+        </div>
       </div>
     </section>
   );

@@ -1204,23 +1204,49 @@ on conflict (id) do nothing;
 
 -- ==========================================================================
 -- 專業服務實錄（PROJECTS）：後台「專案文章管理」
--- 只放專案與服務經歷文章，跟成交紀錄是不同資料，不互相引用。
+-- 完整 SQL 與權限說明請看 supabase/migrations/20261203_projects.sql（以該檔為準）。
 -- ==========================================================================
-create table if not exists projects (
-  id uuid primary key default gen_random_uuid(),
-  slug text unique,
-  status text not null default 'draft' check (status in ('draft', 'published')),
-  data jsonb not null default '{}'::jsonb,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+-- ---------- 1. 資料表 ----------
+create table if not exists public.projects (
+  id          uuid primary key default gen_random_uuid(),
+  slug        text unique,                       -- 自訂網址 /projects/[slug]，草稿可以先空白
+  status      text not null default 'draft' check (status in ('draft', 'published')),
+  data        jsonb not null default '{}'::jsonb, -- 標題、分類、封面、摘要、數據、內文、媒體報導、SEO…
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now(),
+  constraint projects_slug_format check (slug is null or slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$')
 );
 
-create index if not exists projects_status_idx on projects (status);
+create index if not exists projects_status_idx on public.projects (status);
 
-alter table projects enable row level security;
+comment on table public.projects is
+  '專業服務實錄文章。記錄服務經歷，不是成交紀錄，不列入成交實績統計。';
 
-grant select, insert, update, delete on public.projects to service_role;
+-- ---------- 2. RLS 與權限 ----------
+alter table public.projects enable row level security;
 
-insert into storage.buckets (id, name, public)
-values ('project-images', 'project-images', true)
-on conflict (id) do nothing;
+-- 收回公開角色的所有權限（Supabase 預設會把 public schema 的表開給 anon / authenticated）
+revoke all on table public.projects from anon, authenticated;
+
+-- 只有伺服器端的 service_role 能讀寫
+grant select, insert, update, delete on table public.projects to service_role;
+
+-- 刻意不建立任何 policy：開了 RLS 又沒有 policy = anon / authenticated 一列都看不到。
+
+-- ---------- 3. 圖片儲存空間 ----------
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'project-images',
+  'project-images',
+  true,                                           -- 公開讀取：網頁上的 <img> 才能顯示
+  4194304,                                        -- 單檔上限 4MB（與後台上傳限制一致）
+  array['image/jpeg', 'image/png', 'image/webp']
+)
+on conflict (id) do update
+  set public = excluded.public,
+      file_size_limit = excluded.file_size_limit,
+      allowed_mime_types = excluded.allowed_mime_types;
+
+-- storage.objects 不為 project-images 建立任何 policy：
+--   訪客 / 一般登入者 → 不能上傳、覆寫、刪除、列出檔案。
+--   service_role（網站伺服器）→ 略過 RLS，可以上傳。

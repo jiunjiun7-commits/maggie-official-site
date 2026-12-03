@@ -491,7 +491,7 @@ export default async function HomePage() {
             <div className="book__panel">
               <h3>線上預約一對一諮詢</h3>
               <ol className="book__steps">
-                <li><b>選時段</b>平日 10:00–18:00，可預約兩週內</li>
+                <li><b>選時段</b>平日 10:00–18:00，可預約一個月內</li>
                 <li><b>選方式</b>門市面談、電話聯繫或線上視訊</li>
                 <li><b>填需求</b>買房、賣房、資產配置、稅務或行情</li>
               </ol>

@@ -39,9 +39,17 @@ export type Project = {
   updatedAt: string;
 };
 
-/** 前台每個出現專案的地方都要放這句，避免被誤認成成交實績。 */
-export const PROJECT_DISCLAIMER =
-  "本區記錄的是 Maggie 實際參與的不動產專案與服務經歷，不代表成交，也不計入「累積成交」的件數與金額。";
+/** 前台每個出現專案的地方都要放這句，避免被誤認成成交實績。（文案由 Maggie 定稿，2026/12/03） */
+export const PROJECT_DISCLAIMER = "本專區記錄本人實際參與之不動產服務經歷，非全數為成交案件，亦不列入成交實績統計。";
+
+/** 專業服務實錄的品牌文案（Maggie 定稿，2026/12/03）。首頁區塊與 /projects 共用，改這裡就會一起更新。 */
+export const PROJECT_COPY = {
+  eyebrow: "PROJECTS & CASE STUDIES",
+  title: "專業服務實錄",
+  tagline: "每一份委託，都是一份責任。",
+  intro: "從住宅買賣、商用不動產到大型土地資產，記錄每一次專業分析、資源整合與客戶服務的歷程。",
+  closing: "專業的價值，不只體現在成交的那一刻。"
+} as const;
 
 /** 後台輸入時的建議選項，仍可自行輸入其他文字。 */
 export const CATEGORY_SUGGESTIONS = ["預售建案", "新成屋", "中古住宅", "高級住宅", "土地", "店面商辦", "社區服務"];

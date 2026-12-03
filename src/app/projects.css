@@ -19,7 +19,7 @@
   display:flex; align-items:flex-end; justify-content:space-between; gap:32px;
   margin-bottom:clamp(32px,4vw,52px);
 }
-.pj-home__sub{ max-width:52ch; color:var(--ink-soft); margin:0; }
+.pj-home__sub{ max-width:64ch; color:var(--ink-soft); margin:0; }
 .pj-home__all{ flex:0 0 auto; }
 
 /* ---------- 卡片 ---------- */
@@ -186,3 +186,20 @@
   background:var(--gold); color:#141416; font-size:.85rem; font-weight:700; letter-spacing:.06em;
 }
 .pj-previewbar ~ .nav{ top:37px; }
+
+/* ---------- 品牌文案：主標語與結語 ---------- */
+.pj-tagline{
+  margin:0 0 14px; font-size:clamp(1.1rem,1.6vw,1.35rem); font-weight:700; letter-spacing:.08em;
+  color:var(--gold-deep);
+}
+.pj-tagline--light{ color:var(--gold-soft); }
+.pj-foot{
+  display:flex; align-items:flex-end; justify-content:space-between; gap:32px; flex-wrap:wrap;
+  margin-top:clamp(36px,4vw,56px); padding-top:28px; border-top:1px solid var(--line);
+}
+.pj-foot .pj-disclaimer{ margin:0; max-width:52ch; }
+.pj-closing{
+  margin:0; font-size:clamp(1.05rem,1.5vw,1.25rem); font-weight:700; letter-spacing:.1em; color:var(--ink);
+}
+.pj-closing::before{ content:""; display:inline-block; width:28px; height:1px; margin-right:14px; vertical-align:middle; background:var(--gold); }
+.pj-closing--center{ text-align:center; margin-top:clamp(48px,5vw,80px); }
