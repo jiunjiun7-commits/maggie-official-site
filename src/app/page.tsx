@@ -370,10 +370,6 @@ export default async function HomePage() {
                   </div>
                 </div>
               </div>
-              <p className="bigstat__note">
-                2023 年入行至今，累積成交 {TOTAL_DEALS} 件、總額約新台幣 {TOTAL_SALES_100M} 億元。
-                不是靠一兩件大案衝出來的數字，是一件一件把風險講清楚換來的。
-              </p>
             </div>
 
             <div className="stats stats--2">
