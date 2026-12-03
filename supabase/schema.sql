@@ -1201,3 +1201,26 @@ grant select, insert, update on public.home_video_settings to service_role;
 insert into storage.buckets (id, name, public)
 values ('home-video-covers', 'home-video-covers', true)
 on conflict (id) do nothing;
+
+-- ==========================================================================
+-- 專業服務實錄（PROJECTS）：後台「專案文章管理」
+-- 只放專案與服務經歷文章，跟成交紀錄是不同資料，不互相引用。
+-- ==========================================================================
+create table if not exists projects (
+  id uuid primary key default gen_random_uuid(),
+  slug text unique,
+  status text not null default 'draft' check (status in ('draft', 'published')),
+  data jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists projects_status_idx on projects (status);
+
+alter table projects enable row level security;
+
+grant select, insert, update, delete on public.projects to service_role;
+
+insert into storage.buckets (id, name, public)
+values ('project-images', 'project-images', true)
+on conflict (id) do nothing;

@@ -1,0 +1,222 @@
+/**
+ * 專業服務實錄（PROJECTS）。
+ *
+ * 這裡記錄的是 Maggie 實際參與過的專案與服務經歷，不限定成交，
+ * 也不計入首頁「信任的累積」的成交件數與金額——兩者在前台必須清楚分開。
+ */
+
+export type ProjectStatus = "draft" | "published";
+
+export type ProjectStat = { value: string; label: string };
+
+export type ProjectBlock =
+  | { type: "h2"; text: string }
+  | { type: "p"; text: string }
+  | { type: "img"; url: string; caption: string };
+
+export type ProjectMedia = { outlet: string; title: string; url: string };
+
+export type Project = {
+  id: string;
+  slug: string;
+  status: ProjectStatus;
+  title: string;
+  category: string;
+  caseStatus: string;
+  location: string;
+  period: string;
+  coverUrl: string;
+  summary: string;
+  stats: ProjectStat[];
+  body: ProjectBlock[];
+  media: ProjectMedia[];
+  featured: boolean;
+  featuredOrder: number;
+  seoTitle: string;
+  seoDescription: string;
+  publishedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+};
+
+/** 前台每個出現專案的地方都要放這句，避免被誤認成成交實績。 */
+export const PROJECT_DISCLAIMER =
+  "本區記錄的是 Maggie 實際參與的不動產專案與服務經歷，不代表成交，也不計入「累積成交」的件數與金額。";
+
+/** 後台輸入時的建議選項，仍可自行輸入其他文字。 */
+export const CATEGORY_SUGGESTIONS = ["預售建案", "新成屋", "中古住宅", "高級住宅", "土地", "店面商辦", "社區服務"];
+export const CASE_STATUS_SUGGESTIONS = ["服務中", "已完成", "已結案", "持續追蹤"];
+
+export const MAX_STATS = 4;
+export const HOME_FEATURED_LIMIT = 3;
+
+export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+const text = (value: unknown, max: number) => (typeof value === "string" ? value.trim().slice(0, max) : "");
+const longText = (value: unknown, max: number) => (typeof value === "string" ? value.replace(/\r\n/g, "\n").slice(0, max) : "");
+
+/** 圖片只收：https 網址、本機開發的 data URL、站內 /site/ 的既有圖片。 */
+export function safeImageUrl(value: unknown): string {
+  const url = text(value, 2_000_000);
+  if (/^https:\/\//.test(url) || /^data:image\/(jpeg|png|webp);base64,/.test(url) || /^\/site\//.test(url)) return url;
+  return "";
+}
+
+/** 連結只收 http(s)、站內路徑與 #錨點，擋掉 javascript: 之類的網址。 */
+export function safeLinkUrl(value: unknown): string {
+  const url = text(value, 600);
+  if (/^https?:\/\//i.test(url) || /^\/(?!\/)/.test(url) || /^#/.test(url)) return url;
+  return "";
+}
+
+function normalizeBlock(raw: unknown): ProjectBlock | null {
+  if (!raw || typeof raw !== "object") return null;
+  const block = raw as Record<string, unknown>;
+  if (block.type === "h2") return { type: "h2", text: text(block.text, 80) };
+  if (block.type === "p") return { type: "p", text: longText(block.text, 6000) };
+  if (block.type === "img") {
+    const url = safeImageUrl(block.url);
+    return url ? { type: "img", url, caption: text(block.caption, 120) } : null;
+  }
+  return null;
+}
+
+export function blankProject(): Project {
+  const now = new Date().toISOString();
+  return {
+    id: "",
+    slug: "",
+    status: "draft",
+    title: "",
+    category: "",
+    caseStatus: "",
+    location: "",
+    period: "",
+    coverUrl: "",
+    summary: "",
+    stats: [{ value: "", label: "" }],
+    body: [{ type: "p", text: "" }],
+    media: [],
+    featured: false,
+    featuredOrder: 1,
+    seoTitle: "",
+    seoDescription: "",
+    publishedAt: null,
+    createdAt: now,
+    updatedAt: now
+  };
+}
+
+/** 把後台送來（或資料庫讀出）的資料整理成安全、完整的格式。 */
+export function normalizeProject(raw: unknown): Project {
+  const base = blankProject();
+  if (!raw || typeof raw !== "object") return base;
+  const input = raw as Record<string, unknown>;
+
+  const stats = Array.isArray(input.stats)
+    ? input.stats
+        .map((s) => ({ value: text((s as ProjectStat)?.value, 24), label: text((s as ProjectStat)?.label, 24) }))
+        .filter((s) => s.value || s.label)
+        .slice(0, MAX_STATS)
+    : [];
+
+  const body = Array.isArray(input.body)
+    ? input.body.map(normalizeBlock).filter((b): b is ProjectBlock => Boolean(b))
+    : [];
+
+  const media = Array.isArray(input.media)
+    ? input.media
+        .map((m) => ({
+          outlet: text((m as ProjectMedia)?.outlet, 40),
+          title: text((m as ProjectMedia)?.title, 120),
+          url: safeLinkUrl((m as ProjectMedia)?.url)
+        }))
+        .filter((m) => m.title && m.url)
+        .slice(0, 20)
+    : [];
+
+  const order = Number(input.featuredOrder);
+
+  return {
+    id: text(input.id, 64),
+    slug: text(input.slug, 80).toLowerCase().replace(/^-+|-+$/g, ""),
+    status: input.status === "published" ? "published" : "draft",
+    title: text(input.title, 80),
+    category: text(input.category, 20),
+    caseStatus: text(input.caseStatus, 20),
+    location: text(input.location, 40),
+    period: text(input.period, 40),
+    coverUrl: safeImageUrl(input.coverUrl),
+    summary: text(input.summary, 200),
+    stats,
+    body,
+    media,
+    featured: input.featured === true,
+    featuredOrder: Number.isFinite(order) ? Math.min(99, Math.max(1, Math.round(order))) : 1,
+    seoTitle: text(input.seoTitle, 70),
+    seoDescription: text(input.seoDescription, 160),
+    publishedAt: typeof input.publishedAt === "string" ? input.publishedAt : null,
+    createdAt: typeof input.createdAt === "string" ? input.createdAt : base.createdAt,
+    updatedAt: typeof input.updatedAt === "string" ? input.updatedAt : base.updatedAt
+  };
+}
+
+/** 發布前的檢查；草稿只檢查網址格式，方便先存半成品。 */
+export function validateProject(project: Project): string | null {
+  if (!project.title) return "請填寫專案標題。";
+  if (project.slug && !SLUG_PATTERN.test(project.slug)) {
+    return "自訂網址只能用小寫英文、數字與連字號（-），例如 meishuguan-2025。";
+  }
+  if (project.status === "published") {
+    if (!project.slug) return "發布前請填寫自訂網址。";
+    if (!project.coverUrl) return "發布前請上傳封面圖片。";
+    if (!project.summary) return "發布前請填寫專案摘要。";
+  }
+  return null;
+}
+
+/** 首頁精選：已發布＋勾選精選，依排序數字由小到大，最多三篇。 */
+export function pickFeatured(projects: Project[]): Project[] {
+  return projects
+    .filter((p) => p.status === "published" && p.featured)
+    .sort((a, b) => a.featuredOrder - b.featuredOrder || (b.publishedAt || "").localeCompare(a.publishedAt || ""))
+    .slice(0, HOME_FEATURED_LIMIT);
+}
+
+/** 列表頁：精選的排前面，其餘依發布時間新到舊。 */
+export function sortForList(projects: Project[]): Project[] {
+  return projects
+    .filter((p) => p.status === "published")
+    .sort((a, b) => {
+      if (a.featured !== b.featured) return a.featured ? -1 : 1;
+      if (a.featured && b.featured && a.featuredOrder !== b.featuredOrder) return a.featuredOrder - b.featuredOrder;
+      return (b.publishedAt || "").localeCompare(a.publishedAt || "");
+    });
+}
+
+/** 段落內的 [文字](網址) 與 **粗體**，拆成可安全渲染的片段（不使用 HTML 字串）。 */
+export type InlinePart = { kind: "text" | "bold"; value: string } | { kind: "link"; value: string; href: string };
+
+export function parseInline(source: string): InlinePart[] {
+  const parts: InlinePart[] = [];
+  const pattern = /\[([^\]\n]+)\]\(([^)\s]+)\)|\*\*([^*\n]+)\*\*/g;
+  let last = 0;
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(source))) {
+    if (match.index > last) parts.push({ kind: "text", value: source.slice(last, match.index) });
+    if (match[1]) {
+      const href = safeLinkUrl(match[2]);
+      parts.push(href ? { kind: "link", value: match[1], href } : { kind: "text", value: match[0] });
+    } else {
+      parts.push({ kind: "bold", value: match[3] });
+    }
+    last = pattern.lastIndex;
+  }
+  if (last < source.length) parts.push({ kind: "text", value: source.slice(last) });
+  return parts;
+}
+
+/** 列表與 SEO 用的純文字摘要。 */
+export function plainText(source: string) {
+  return source.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*([^*]+)\*\*/g, "$1");
+}

@@ -10,6 +10,7 @@ next-env.d.ts
 
 data/appointments.json
 data/home-videos.local.json
+data/projects.local.json
 data/outbox/
 
 .DS_Store

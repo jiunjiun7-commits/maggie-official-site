@@ -9,6 +9,7 @@ const FULL_NAV_ITEMS = [
   { href: "/admin/ig-growth", label: "IG 10K", icon: "📈" },
   { href: "/admin/stats", label: "數據", icon: "📊" },
   { href: "/admin/videos", label: "IG影音管理", icon: "🎬" },
+  { href: "/admin/projects", label: "專案文章管理", icon: "📝" },
   // 房市雷達／總覽用 exact 比對，避免 /admin/market-radar/transactions 等子頁被 startsWith
   // 誤判成兩個項目同時 active（子頁各自的入口都在頁面內的標題連結，不需要 Sidebar 額外標記）。
   { href: "/admin/market-radar", label: "房市雷達／總覽", icon: "📡", exact: true },

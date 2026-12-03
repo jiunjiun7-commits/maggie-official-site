@@ -9,12 +9,16 @@ import SocialQrDock from "@/app/_components/SocialQrDock";
 import { MILESTONES } from "@/lib/milestones";
 import AreaMap from "./_components/AreaMap";
 import HomeVideos from "./_components/HomeVideos";
+import HomeProjects from "./_components/HomeProjects";
+import { listPublishedProjects } from "@/lib/project-store";
+import { pickFeatured } from "@/lib/projects";
 import { getHomeVideos } from "@/lib/home-video-store";
 import { BRAND, PROFILE } from "@/lib/profile";
 import { REVIEWS } from "@/lib/reviews";
 import { buildSocialQrList } from "@/lib/social-qr";
 import { recordVisitAndGetStats } from "@/lib/visit-counter";
 import "./site.css";
+import "./projects.css";
 
 // 每次載入都要記一筆造訪、讀出最新次數，不能被當成靜態頁面快取。
 export const dynamic = "force-dynamic";
@@ -156,6 +160,7 @@ export default async function HomePage() {
   const socialQrItems = await buildSocialQrList(PROFILE.social);
   const visitStats = await recordVisitAndGetStats();
   const homeVideos = await getHomeVideos();
+  const featuredProjects = pickFeatured(await listPublishedProjects());
 
   return (
     <>
@@ -179,6 +184,8 @@ export default async function HomePage() {
             <a href="#about">關於我</a>
             <a href="#area">服務區域</a>
             <a href="#record">戰績</a>
+            {/* 專業服務實錄目前只在電腦版顯示，手機選單維持原樣 */}
+            {featuredProjects.length ? <a className="nav__desk-only" href="#projects">專業服務</a> : null}
             <a href="#service">服務項目</a>
             <a href="#booking">預約諮詢</a>
           </nav>
@@ -403,6 +410,9 @@ export default async function HomePage() {
           </div>
         </section>
 
+        {/* ===== 專業服務實錄（與成交戰績分開；目前僅電腦版） ===== */}
+        <HomeProjects projects={featuredProjects} />
+
         {/* ===== 4. 服務項目 ===== */}
         <section className="section" id="service">
           <div className="wrap">
@@ -511,6 +521,7 @@ export default async function HomePage() {
             <a href="#about">關於我</a>
             <a href="#area">服務區域</a>
             <a href="#record">戰績</a>
+            <Link className="nav__desk-only" href="/projects">專業服務實錄</Link>
             <a href="#service">服務項目</a>
             <Link data-track="book_footer" href="/card/booking">線上預約</Link>
             <Link href="/card">電子名片</Link>
