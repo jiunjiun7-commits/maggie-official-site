@@ -4,6 +4,7 @@ import AreaCarousel from "@/app/_components/AreaCarousel";
 import CountUp from "@/app/_components/CountUp";
 import MilestoneCard from "@/app/_components/MilestoneCard";
 import ReviewMarquee from "@/app/_components/ReviewMarquee";
+import ReviewCards from "@/app/_components/ReviewCards";
 import SiteInteractions from "@/app/_components/SiteInteractions";
 import SocialQrDock from "@/app/_components/SocialQrDock";
 import { MILESTONES } from "@/lib/milestones";
@@ -71,6 +72,12 @@ const SERVICES = [
     ticks: ["實價登錄與同社區成交比對", "指定社區、路段的行情走勢追蹤", "買方出價與賣方開價的合理區間評估"]
   }
 ];
+
+/**
+ * 電腦版客戶見證的呈現方式（設計預覽中）：
+ * "cards" = 精品風格見證卡片；"marquee" = 原本的截圖輪播。手機與平板一律維持輪播。
+ */
+const DESKTOP_REVIEW_STYLE: "cards" | "marquee" = "cards";
 
 /** 合作流程區塊暫時下架，要恢復改成 true。 */
 const SHOW_FLOW: boolean = false;
@@ -407,6 +414,7 @@ export default async function HomePage() {
               </div>
             </div>
 
+            {REVIEWS.length && DESKTOP_REVIEW_STYLE === "cards" ? <ReviewCards reviews={REVIEWS} /> : null}
             {REVIEWS.length ? <ReviewMarquee reviews={REVIEWS} /> : null}
           </div>
         </section>

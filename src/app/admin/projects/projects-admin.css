@@ -125,3 +125,4 @@
   .pja-row > :nth-child(4), .pja-row > :nth-child(5) { display: none; }
   .pja-row > :nth-child(6) { grid-column: 2 / -1; }
 }
+.pja-badge--lead { margin-left: 8px; background: var(--gold-500); color: var(--navy-950); }

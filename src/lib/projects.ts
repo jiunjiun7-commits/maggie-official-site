@@ -32,6 +32,8 @@ export type Project = {
   media: ProjectMedia[];
   featured: boolean;
   featuredOrder: number;
+  /** 首頁「一大兩小」版型的大卡（主打專案）。同一時間只會有一篇。 */
+  spotlight: boolean;
   seoTitle: string;
   seoDescription: string;
   publishedAt: string | null;
@@ -107,6 +109,7 @@ export function blankProject(): Project {
     media: [],
     featured: false,
     featuredOrder: 1,
+    spotlight: false,
     seoTitle: "",
     seoDescription: "",
     publishedAt: null,
@@ -160,6 +163,8 @@ export function normalizeProject(raw: unknown): Project {
     body,
     media,
     featured: input.featured === true,
+    // 主打一定也是首頁精選
+    spotlight: input.featured === true && input.spotlight === true,
     featuredOrder: Number.isFinite(order) ? Math.min(99, Math.max(1, Math.round(order))) : 1,
     seoTitle: text(input.seoTitle, 70),
     seoDescription: text(input.seoDescription, 160),
@@ -185,10 +190,13 @@ export function validateProject(project: Project): string | null {
 
 /** 首頁精選：已發布＋勾選精選，依排序數字由小到大，最多三篇。 */
 export function pickFeatured(projects: Project[]): Project[] {
-  return projects
+  const featured = projects
     .filter((p) => p.status === "published" && p.featured)
-    .sort((a, b) => a.featuredOrder - b.featuredOrder || (b.publishedAt || "").localeCompare(a.publishedAt || ""))
-    .slice(0, HOME_FEATURED_LIMIT);
+    .sort((a, b) => a.featuredOrder - b.featuredOrder || (b.publishedAt || "").localeCompare(a.publishedAt || ""));
+  // 有主打專案時固定排第一個（首頁用大卡呈現），其餘依排序補滿
+  const lead = featured.find((p) => p.spotlight);
+  const ordered = lead ? [lead, ...featured.filter((p) => p !== lead)] : featured;
+  return ordered.slice(0, HOME_FEATURED_LIMIT);
 }
 
 /** 列表頁：精選的排前面，其餘依發布時間新到舊。 */

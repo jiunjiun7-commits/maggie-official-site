@@ -71,6 +71,7 @@ export default function ProjectList({ initial, loadError }: { initial: Project[]
                 {project.featured ? (
                   <>
                     排序 {project.featuredOrder}
+                    {project.spotlight ? <span className="pja-badge pja-badge--lead">主打</span> : null}
                     {featuredIds.has(project.id) ? <small className="pja-on">首頁顯示中</small> : <small>{project.status === "published" ? "超過 3 篇，未顯示" : "發布後才會顯示"}</small>}
                   </>
                 ) : "—"}

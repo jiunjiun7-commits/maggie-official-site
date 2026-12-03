@@ -203,3 +203,36 @@
 }
 .pj-closing::before{ content:""; display:inline-block; width:28px; height:1px; margin-right:14px; vertical-align:middle; background:var(--gold); }
 .pj-closing--center{ text-align:center; margin-top:clamp(48px,5vw,80px); }
+
+/* ---------- 首頁「一大兩小」：主打大卡＋右側兩張小卡 ---------- */
+.pj-feature{ display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:clamp(20px,2.2vw,32px); }
+.pj-feature__side{ display:grid; grid-template-rows:1fr 1fr; gap:clamp(20px,2.2vw,32px); }
+
+/* 主打大卡：封面滿版，文字疊在下方漸層上 */
+.pj-card--lead{ position:relative; min-height:clamp(560px,40vw,720px); border-color:rgba(200,162,74,.35); background:var(--dark); }
+.pj-card--lead .pj-card__media{ position:absolute; inset:0; aspect-ratio:auto; }
+.pj-card--lead .pj-card__media::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg,rgba(11,11,12,0) 30%,rgba(11,11,12,.72) 62%,rgba(11,11,12,.94) 100%);
+}
+.pj-card__lead{
+  position:absolute; right:18px; top:18px; padding:5px 14px; border-radius:99px;
+  background:var(--gold); color:#141416; font-size:.76rem; font-weight:700; letter-spacing:.14em;
+}
+.pj-card--lead .pj-card__body{ position:relative; z-index:1; flex:0 0 auto; margin-top:auto; padding:clamp(28px,3vw,44px); color:#F2F0EA; }
+.pj-card--lead .pj-card__meta{ color:var(--gold-soft); }
+.pj-card--lead .pj-card__title{ font-size:clamp(1.5rem,2vw,2rem); color:#fff; }
+.pj-card--lead .pj-card__stats{ grid-template-columns:repeat(4,minmax(0,1fr)); border-color:rgba(224,197,131,.28); }
+.pj-card--lead .pj-card__stats dd{ color:var(--gold); font-size:1.5rem; }
+.pj-card--lead .pj-card__stats dt{ color:rgba(242,240,234,.6); }
+.pj-card--lead .pj-card__sum{ color:rgba(242,240,234,.8); max-width:60ch; }
+.pj-card--lead .pj-card__more{ color:var(--gold-soft); }
+.pj-card--lead:hover .pj-card__more{ color:#fff; }
+
+/* 右側小卡：左圖右文 */
+.pj-card--compact{ flex-direction:row; }
+.pj-card--compact .pj-card__media{ flex:0 0 42%; aspect-ratio:auto; }
+.pj-card--compact .pj-card__body{ padding:22px 24px; }
+.pj-card--compact .pj-card__title{ font-size:1.1rem; margin-bottom:12px; }
+.pj-card--compact .pj-card__stats{ grid-template-columns:repeat(2,minmax(0,1fr)); padding:10px 0; margin-bottom:12px; }
+.pj-card--compact .pj-card__sum{ -webkit-line-clamp:2; margin-bottom:12px; }

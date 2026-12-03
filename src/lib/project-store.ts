@@ -77,8 +77,17 @@ export async function getPublishedProjectBySlug(slug: string): Promise<Project |
   return projects.find((p) => p.slug === slug) || null;
 }
 
-/** 新增或更新。網址重複時丟出看得懂的錯誤。 */
+/** 新增或更新。網址重複時丟出看得懂的錯誤。設為主打時，其他文章的主打會自動取消。 */
 export async function saveProject(input: Project): Promise<Project> {
+  const saved = await saveOne(input);
+  if (saved.spotlight) {
+    const others = (await listAllProjects()).filter((p) => p.spotlight && p.id !== saved.id);
+    for (const other of others) await saveOne({ ...other, spotlight: false });
+  }
+  return saved;
+}
+
+async function saveOne(input: Project): Promise<Project> {
   const now = new Date().toISOString();
   const project: Project = {
     ...input,

@@ -20,9 +20,19 @@ export default function HomeProjects({ projects }: { projects: Project[] }) {
           </div>
           <Link className="btn btn--ghost pj-home__all" href="/projects">查看全部專案 <span aria-hidden="true">→</span></Link>
         </div>
-        <div className="pj-grid">
-          {projects.map((project) => <ProjectCard key={project.id} project={project} />)}
-        </div>
+        {projects[0].spotlight && projects.length > 1 ? (
+          // 一大兩小：主打專案放大卡，其餘放右側小卡
+          <div className="pj-feature">
+            <ProjectCard project={projects[0]} variant="lead" />
+            <div className="pj-feature__side">
+              {projects.slice(1).map((project) => <ProjectCard key={project.id} project={project} variant="compact" />)}
+            </div>
+          </div>
+        ) : (
+          <div className="pj-grid">
+            {projects.map((project) => <ProjectCard key={project.id} project={project} />)}
+          </div>
+        )}
         <div className="pj-foot">
           <p className="pj-closing">{PROJECT_COPY.closing}</p>
           <p className="pj-disclaimer">{PROJECT_DISCLAIMER}</p>
