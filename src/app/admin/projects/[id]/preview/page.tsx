@@ -4,6 +4,7 @@ import { SiteFooter, SiteHeader } from "@/app/_components/SiteChrome";
 import { getProjectById } from "@/lib/project-store";
 import "../../../../site.css";
 import "../../../../projects.css";
+import "../../../../desktop.css";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "文章預覽", robots: { index: false, follow: false } };

@@ -1,0 +1,188 @@
+/* ==========================================================================
+   電腦版專屬版面（≥1200px）
+   --------------------------------------------------------------------------
+   這個檔案的每一條規則都包在 @media (min-width:1200px) 裡面，
+   手機與平板（<1200px）完全讀不到，版面維持 site.css 原本的樣子。
+   要調整電腦版，只改這個檔案；要調整手機版，改 site.css 的 max-width 區段。
+   ========================================================================== */
+
+@media (min-width:1200px){
+
+  /* ---------- 全寬版心：背景滿版，內容最寬 2000px ---------- */
+  :root{ --desk-pad:clamp(48px,5vw,128px); --nav-h:84px; }
+  html{ scroll-padding-top:var(--nav-h); }
+  /* 評價輪播用 100vw 滿版，會比捲軸內的寬度多出幾 px；裁掉避免出現橫向捲軸 */
+  html, body{ overflow-x:clip; }
+  .wrap{ max-width:2000px; padding-inline:var(--desk-pad); }
+
+  .section{ padding:clamp(104px,8vw,168px) 0; }
+  .section__title{ font-size:clamp(2.2rem,2.6vw,3.3rem); letter-spacing:.02em; margin-bottom:22px; }
+  .section__sub{ font-size:1.08rem; line-height:1.95; }
+  .eyebrow{ font-size:.8rem; letter-spacing:.42em; margin-bottom:18px; }
+
+  /* ---------- 導覽列：黑金玻璃 ---------- */
+  .nav{
+    background:rgba(11,11,12,.82);
+    border-bottom-color:rgba(200,162,74,.14);
+  }
+  .nav.is-stuck{ border-bottom-color:rgba(200,162,74,.3); box-shadow:0 10px 30px rgba(0,0,0,.28); }
+  .nav__inner{ height:var(--nav-h); gap:40px; }
+  .nav__mark{ width:40px; height:40px; flex-basis:40px; font-size:1.15rem; }
+  .nav__name{ color:#fff; font-size:1.08rem; letter-spacing:.06em; }
+  .nav__links{ gap:clamp(24px,2.4vw,44px); }
+  .nav__links a{ color:rgba(242,240,234,.7); font-size:.92rem; letter-spacing:.12em; }
+  .nav__links a:hover{ color:#fff; }
+  .nav__links a.is-active{ color:var(--gold-soft); font-weight:500; }
+  .nav__links a::after{ background:var(--gold); }
+  .nav__cta{ padding:12px 26px; letter-spacing:.14em; }
+
+  /* ---------- 主視覺：左文右照的滿版分割畫面 ---------- */
+  .hero{
+    padding:0;
+    background:
+      radial-gradient(50% 80% at 20% 30%, rgba(200,162,74,.14) 0%, rgba(200,162,74,0) 70%),
+      linear-gradient(180deg,#0e0e10 0%,var(--dark) 100%);
+    color:#F4EDEF;
+  }
+  .hero__inner{
+    max-width:none; gap:0;
+    grid-template-columns:minmax(0,1fr) clamp(480px,44vw,1100px);
+    align-items:stretch;
+    min-height:clamp(640px,calc(100vh - var(--nav-h) - 52px),980px);
+    padding:0 0 0 max(var(--desk-pad), calc((100vw - 2000px) / 2 + var(--desk-pad)));
+  }
+  .hero__text{ align-self:center; padding:72px clamp(40px,5vw,120px) 72px 0; }
+  .hero .eyebrow{ color:var(--gold-soft); }
+  .hero h1{
+    color:#fff; font-size:clamp(2.7rem,3.5vw,4.6rem); line-height:1.25;
+    letter-spacing:.01em; margin-bottom:32px;
+  }
+  .hero .hl{ color:var(--gold); }
+  .hero .lede{ color:rgba(242,240,234,.78); font-size:1.14rem; max-width:40ch; }
+  .hero .lede strong{ color:#fff; }
+  .hero__badges{ margin:36px 0 44px; }
+  .hero__badges li{ background:transparent; border-color:rgba(224,197,131,.35); color:#F2F0EA; padding:10px 22px; }
+  .hero__badges li span{ color:rgba(242,240,234,.55); }
+  .hero__badges li:nth-child(1),
+  .hero__badges li:nth-child(2){ color:var(--gold-soft); border-color:rgba(200,162,74,.6); }
+  .hero__cta{ gap:16px; }
+  .hero__cta .btn{ padding:17px 38px; font-size:1rem; }
+  .hero .btn--ghost{ color:#F2F0EA; border-color:rgba(242,240,234,.3); }
+  .hero .btn--ghost:hover{ color:var(--gold-soft); border-color:var(--gold); }
+
+  .hero__photo{ position:relative; height:100%; overflow:hidden; }
+  .hero__photo::before{
+    inset:0; z-index:2; border:0; border-radius:0; pointer-events:none;
+    background:linear-gradient(90deg,var(--dark) 0%,rgba(11,11,12,.35) 14%,rgba(11,11,12,0) 34%),
+               linear-gradient(0deg,rgba(11,11,12,.55) 0%,rgba(11,11,12,0) 26%);
+  }
+  .hero__photo img{
+    position:absolute; inset:0; width:100%; height:100%;
+    aspect-ratio:auto; object-fit:cover; object-position:center 22%;
+    border-radius:0; box-shadow:none;
+  }
+  .hero__photo figcaption{
+    position:absolute; z-index:3; right:clamp(32px,3vw,64px); bottom:32px; margin:0;
+    color:rgba(242,240,234,.8); letter-spacing:.24em; font-size:.82rem;
+  }
+
+  .hero__ticker{ background:#0e0e10; border-color:rgba(200,162,74,.2); padding:16px 0; }
+  .ticker__track span{ color:rgba(224,197,131,.62); }
+  .ticker__track span::after{ color:var(--gold-deep); }
+
+  /* ---------- 關於我：左欄固定，右欄閱讀寬度 ---------- */
+  .grid-2--about{
+    grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    gap:clamp(64px,7vw,160px); align-items:start;
+  }
+  .grid-2--about > div:first-child{ position:sticky; top:calc(var(--nav-h) + 48px); }
+  #about h2{ font-size:clamp(2.2rem,2.6vw,3.2rem); line-height:1.4; }
+  .side-photo{ max-width:min(520px,100%); margin-top:48px; }
+  .side-photo img{ aspect-ratio:4/5; }
+  .prose{ max-width:46em; font-size:1.04rem; }
+  .prose__lead{ font-size:1.32rem; padding-left:26px; }
+  .value-list{
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:4px 0 40px;
+  }
+  .value-list__item{
+    flex-direction:column; gap:14px; padding:24px 22px;
+    background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-l);
+  }
+
+  /* ---------- 精選影音：左標題、右影片橫排 ---------- */
+  .hv{ padding:clamp(88px,7vw,140px) 0; }
+  .hv .wrap{
+    display:grid; grid-template-columns:minmax(0,1fr) auto;
+    gap:clamp(48px,6vw,140px); align-items:center;
+  }
+  .hv__head{ text-align:left; margin:0; }
+  .hv__head .section__title{ margin-bottom:16px; }
+  .hv__sub{ font-size:1.06rem; max-width:40ch; }
+  .hv__grid{ gap:clamp(20px,2vw,36px); }
+  .hv__item{ width:clamp(200px,14vw,280px); }
+
+  /* ---------- 服務區域 ---------- */
+  .area-top{ grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(56px,6vw,128px); align-items:center; }
+  .area-map{ min-height:clamp(520px,34vw,680px); border-radius:var(--radius-l); }
+  .area-intro{ font-size:1.08rem; }
+  .focus{ padding:56px clamp(48px,5vw,96px); gap:clamp(40px,4vw,80px); }
+
+  /* ---------- 成交戰績：左右分欄 ---------- */
+  #record .wrap{
+    display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+    column-gap:clamp(56px,6vw,140px); align-items:start;
+  }
+  #record .eyebrow{ grid-column:1; grid-row:1; }
+  #record .section__title{ grid-column:1; grid-row:2; }
+  #record .section__sub{ grid-column:1; grid-row:3; margin-bottom:0; }
+  #record .bigstat{ grid-column:2; grid-row:1 / span 3; align-self:center; margin:0; padding:48px 24px; }
+  .bigstat__grid{ max-width:none; }
+  .bigstat__num{ font-size:clamp(4rem,5.4vw,6.6rem); }
+  /* 數據卡放右欄、緊接在大數字下方；頒獎照與說明放左欄，兩欄高度相近 */
+  #record .stats{ grid-column:2; grid-row:4; grid-template-columns:1fr 1fr; align-self:stretch; margin-top:clamp(56px,5vw,88px); }
+  #record .award{ grid-column:1; grid-row:4; margin-top:clamp(56px,5vw,88px); grid-template-columns:minmax(0,.8fr) minmax(0,1fr); align-items:center; }
+  #record .marquee{ grid-column:1 / -1; grid-row:5; }
+  .stat{ padding:44px 40px; }
+  .marquee__item{ height:240px; }
+
+  /* ---------- 專業服務實錄 ---------- */
+  .pj-home__sub{ font-size:1.06rem; }
+  .pj-card__body{ padding:28px 30px 30px; }
+  .pj-card__title{ font-size:1.3rem; }
+
+  /* ---------- 服務項目：大螢幕四欄 ---------- */
+  .card{ padding:44px 40px; }
+  .card--svc{ padding-top:56px; }
+  .card h3{ font-size:1.4rem; }
+
+  /* ---------- 預約諮詢 ---------- */
+  .grid-2--book{ grid-template-columns:minmax(0,1fr) minmax(0,.9fr); gap:clamp(64px,7vw,160px); }
+  .book__intro h2{ font-size:clamp(2.2rem,2.6vw,3.3rem); }
+  .book__intro .lede{ font-size:1.1rem; max-width:44ch; }
+  .book__panel{ padding:52px 48px; }
+  .book__panel h3{ font-size:1.45rem; }
+
+  /* ---------- 頁尾 ---------- */
+  .foot{ padding:88px 0 40px; }
+  .foot__inner{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:48px; }
+  .foot__brand strong{ font-size:1.12rem; }
+  .foot__links{ gap:clamp(22px,2.2vw,40px); justify-content:center; }
+  .foot__contact{ justify-self:end; }
+  .foot__legal{ margin-top:56px; }
+
+  /* ---------- 子頁面（/projects） ---------- */
+  .pj-layout{ grid-template-columns:minmax(0,760px) 340px; justify-content:center; gap:clamp(64px,7vw,140px); }
+  .pj-hero__grid{ gap:clamp(56px,6vw,140px); }
+  .pj-listhero__sub{ font-size:1.1rem; }
+}
+
+/* 服務項目：1680 以上四欄一排（1440 時四欄太擠，維持兩欄） */
+@media (min-width:1680px){
+  .cards--2{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .card p{ font-size:.95rem; }
+}
+
+/* /projects 列表：超寬螢幕四欄 */
+@media (min-width:1800px){
+  .pj-list .pj-grid{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+}

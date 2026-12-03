@@ -19,6 +19,7 @@ import { buildSocialQrList } from "@/lib/social-qr";
 import { recordVisitAndGetStats } from "@/lib/visit-counter";
 import "./site.css";
 import "./projects.css";
+import "./desktop.css";
 
 // 每次載入都要記一筆造訪、讀出最新次數，不能被當成靜態頁面快取。
 export const dynamic = "force-dynamic";

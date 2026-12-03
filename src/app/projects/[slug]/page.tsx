@@ -6,6 +6,7 @@ import { listPublishedProjects } from "@/lib/project-store";
 import { sortForList } from "@/lib/projects";
 import "../../site.css";
 import "../../projects.css";
+import "../../desktop.css";
 
 export const dynamic = "force-dynamic";
 

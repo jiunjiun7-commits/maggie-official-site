@@ -4,7 +4,12 @@ import Link from "next/link";
 import { useState } from "react";
 import { pickFeatured, type Project } from "@/lib/projects";
 
-const fmt = (iso: string) => new Date(iso).toLocaleString("zh-TW", { dateStyle: "short", timeStyle: "short", hour12: false });
+// 固定用台灣時間、固定格式，伺服器與瀏覽器算出來一樣，避免 hydration 錯誤
+const pad = (n: number) => String(n).padStart(2, "0");
+const fmt = (iso: string) => {
+  const d = new Date(new Date(iso).getTime() + 8 * 3600_000);
+  return `${d.getUTCFullYear()}/${pad(d.getUTCMonth() + 1)}/${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
+};
 
 export default function ProjectList({ initial, loadError }: { initial: Project[]; loadError: string }) {
   const [projects, setProjects] = useState(initial);
