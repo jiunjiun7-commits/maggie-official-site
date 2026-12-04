@@ -20,7 +20,12 @@ export default function HomeProjects({ projects, preview = false }: { projects: 
           </div>
           <Link className="btn btn--ghost pj-home__all" href="/projects">查看全部專案 <span aria-hidden="true">→</span></Link>
         </div>
-        {projects[0].spotlight && projects.length > 1 ? (
+        {projects.length === 1 ? (
+          // 只有一篇精選：單篇大卡橫跨整排，不留空白卡位
+          <div className="pj-feature pj-feature--single">
+            <ProjectCard eager preview={preview} project={projects[0]} variant="lead" />
+          </div>
+        ) : projects[0].spotlight ? (
           // 一大兩小：主打專案放大卡，其餘放右側小卡
           <div className="pj-feature">
             <ProjectCard preview={preview} project={projects[0]} variant="lead" />
@@ -29,7 +34,7 @@ export default function HomeProjects({ projects, preview = false }: { projects: 
             </div>
           </div>
         ) : (
-          <div className="pj-grid">
+          <div className="pj-grid" data-count={projects.length}>
             {projects.map((project) => <ProjectCard key={project.id} preview={preview} project={project} />)}
           </div>
         )}

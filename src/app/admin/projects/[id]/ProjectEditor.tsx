@@ -301,6 +301,10 @@ export default function ProjectEditor({ initial }: { initial: Project }) {
                       <input checked={block.licensed} disabled={!block.url} onChange={(e) => updateBlock(i, { licensed: e.target.checked })} type="checkbox" />
                       已確認授權、已去識別化，可以公開
                     </label>
+                    <label className="pja-check pja-license">
+                      <input checked={block.hidden} onChange={(e) => updateBlock(i, { hidden: e.target.checked })} type="checkbox" />
+                      正式頁面隱藏此區塊（只在後台預覽出現，不擋發布）
+                    </label>
                   </div>
                 ) : null}
                 {block.type === "list" ? (
@@ -362,12 +366,12 @@ export default function ProjectEditor({ initial }: { initial: Project }) {
                   onChange={(e) => {
                     const file = e.target.files?.[0];
                     e.target.value = "";
-                    void handleUpload(file, (url) => addBlock({ type: "img", url, caption: "", licensed: false, layout: "full" }));
+                    void handleUpload(file, (url) => addBlock({ type: "img", url, caption: "", licensed: false, hidden: false, layout: "full" }));
                   }}
                   type="file"
                 />
               </label>
-              <button className="pja-add" onClick={() => addBlock({ type: "img", url: "", caption: "", licensed: false, layout: "full" })} type="button">＋ 圖片預留框</button>
+              <button className="pja-add" onClick={() => addBlock({ type: "img", url: "", caption: "", licensed: false, hidden: false, layout: "full" })} type="button">＋ 圖片預留框</button>
               <button className="pja-add" onClick={() => addBlock({ type: "list", style: "grid", title: "", items: [] })} type="button">＋ 研究範疇圖表</button>
               <button className="pja-add" onClick={() => addBlock({ type: "timeline", style: "steps", title: "", items: [emptyStep(), emptyStep(), emptyStep()] })} type="button">＋ 步驟卡</button>
               <button className="pja-add" onClick={() => addBlock({ type: "timeline", style: "timeline", title: "", items: [emptyStep(), emptyStep(), emptyStep()] })} type="button">＋ 專案時間軸</button>

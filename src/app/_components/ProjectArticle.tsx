@@ -83,18 +83,18 @@ function groupImages(blocks: ProjectBlock[]): (ProjectBlock | { type: "gallery";
 
 function Figure({ img, alt, preview }: { img: Img; alt: string; preview: boolean }) {
   return (
-    <figure className="pj-fig">
+    <figure className="pj-fig" data-hidden={img.hidden ? "yes" : undefined}>
       {img.url ? (
         <div className="pj-fig__frame">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img alt={img.caption || alt} loading="lazy" src={img.url} />
-          {preview && !img.licensed ? <span className="pj-unlicensed">未確認授權・僅供排版參考</span> : null}
+          {preview && img.hidden ? <span className="pj-unlicensed pj-unlicensed--hidden">正式頁面隱藏</span> : preview && !img.licensed ? <span className="pj-unlicensed">未確認授權・僅供排版參考</span> : null}
         </div>
       ) : (
         <div className="pj-ph">
-          <span className="pj-ph__tag">圖片預留框</span>
+          <span className="pj-ph__tag">{img.hidden ? "圖片預留框・正式頁面隱藏" : "圖片預留框"}</span>
           <span className="pj-ph__label">{img.caption || "待上傳圖片"}</span>
-          <span className="pj-ph__hint">於後台上傳並確認授權後才會公開</span>
+          <span className="pj-ph__hint">{img.hidden ? "此區塊已設為正式頁面隱藏，不影響發布" : "於後台上傳並確認授權後才會公開"}</span>
         </div>
       )}
       {img.caption && img.url ? <figcaption>{img.caption}</figcaption> : null}

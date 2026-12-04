@@ -231,3 +231,9 @@
 @media (min-width:1800px){
   .pj-list .pj-grid{ grid-template-columns:repeat(4,minmax(0,1fr)); }
 }
+
+/* 專案文章：電腦版閱讀欄加寬，減少左右留白 */
+@media (min-width:1200px){
+  .pj-col{ max-width:calc(920px + 48px); }
+  .pj-body{ font-size:1.08rem; }
+}

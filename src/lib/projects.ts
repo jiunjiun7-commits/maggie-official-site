@@ -18,9 +18,10 @@ export type ProjectBlock =
   | { type: "p"; text: string }
   /**
    * 圖片。url 空白＝排版預留框（只在後台預覽出現）。
-   * licensed＝Maggie 已確認這張圖可以公開；沒勾的圖不會出現在正式頁面，也無法發布。
+   * licensed＝Maggie 已確認這張圖可以公開；沒勾的圖不會出現在正式頁面。
+   * hidden＝正式頁面隱藏這個區塊（例如只供排版參考的街景截圖）；隱藏的區塊不會擋發布。
    */
-  | { type: "img"; url: string; caption: string; licensed: boolean; layout: "full" | "half" }
+  | { type: "img"; url: string; caption: string; licensed: boolean; hidden: boolean; layout: "full" | "half" }
   /** 清單。grid＝編號卡片圖表（例如研究範疇），bullet＝一般條列。 */
   | { type: "list"; style: "grid" | "bullet"; title: string; items: string[] }
   /** timeline＝黑底專案歷程時間軸（整條橫跨版面），steps＝文章中的步驟卡。 */
@@ -117,6 +118,7 @@ function normalizeBlock(raw: unknown): ProjectBlock | null {
       url,
       caption: text(block.caption, 120),
       licensed: Boolean(url) && block.licensed === true,
+      hidden: block.hidden === true,
       layout: block.layout === "half" ? "half" : "full"
     };
   }
@@ -248,9 +250,9 @@ export function validateProject(project: Project): string | null {
     if (!project.coverUrl) return "發布前請上傳封面圖片。";
     if (!project.summary) return "發布前請填寫專案摘要。";
     if (!project.coverLicensed) return "封面圖片尚未勾選「已確認授權，可公開」，無法發布。";
-    const images = project.body.filter((b): b is Extract<ProjectBlock, { type: "img" }> => b.type === "img");
-    if (images.some((img) => !img.url)) return "文章裡還有空白的圖片預留框，請上傳圖片或刪除後再發布。";
-    if (images.some((img) => !img.licensed)) return "文章裡有圖片尚未勾選「已確認授權，可公開」，無法發布。";
+    const images = project.body.filter((b): b is Extract<ProjectBlock, { type: "img" }> => b.type === "img" && !b.hidden);
+    if (images.some((img) => !img.url)) return "文章裡還有空白的圖片預留框，請上傳圖片、勾選「正式頁面隱藏」或刪除後再發布。";
+    if (images.some((img) => !img.licensed)) return "文章裡有圖片尚未勾選「已確認授權，可公開」，請確認授權或勾選「正式頁面隱藏」後再發布。";
   }
   return null;
 }
@@ -305,9 +307,9 @@ export function splitChapter(source: string): { no: string; title: string } | nu
   return match ? { no: match[1], title: match[2] } : null;
 }
 
-/** 正式頁面只顯示已確認授權的圖片；後台預覽則全部顯示（含預留框）。 */
+/** 正式頁面只顯示已確認授權、未設為隱藏的圖片；後台預覽則全部顯示（含預留框）。 */
 export function publicBody(project: Project): ProjectBlock[] {
-  return project.body.filter((b) => b.type !== "img" || (b.url && b.licensed));
+  return project.body.filter((b) => b.type !== "img" || (b.url && b.licensed && !b.hidden));
 }
 
 /** 列表與 SEO 用的純文字摘要。 */
