@@ -174,7 +174,7 @@
 .pj-fig{ margin:2em 0; }
 .pj-fig__frame{ position:relative; }
 .pj-fig img{ width:100%; border-radius:var(--radius-l); }
-.pj-fig figcaption{ margin-top:10px; font-size:.84rem; color:var(--ink-mute); text-align:center; }
+.pj-fig figcaption{ margin-top:10px; font-size:.84rem; color:var(--ink-soft); text-align:center; }
 .pj-gallery{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:2em 0; }
 .pj-gallery[data-count="1"]{ grid-template-columns:minmax(0,1fr); }
 .pj-gallery[data-count="3"]{ grid-template-columns:repeat(3,minmax(0,1fr)); }
@@ -403,3 +403,13 @@
   background:rgba(11,11,12,.6); color:rgba(242,240,234,.82); font-size:.7rem; letter-spacing:.04em;
 }
 .pj-card--lead .pj-card__capt{ bottom:auto; top:62px; right:18px; }
+
+/* 置中小圖：電腦版最大 600px，不強制放大低解析度照片；手機版照常隨螢幕寬度 */
+.pj-fig[data-layout="small"]{ max-width:600px; margin-inline:auto; }
+
+/* 手機版：兩張並排的圖片（例如中英文企劃書封面）維持雙欄小圖展示 */
+@media (max-width:680px){
+  .pj-gallery[data-count="2"]{ grid-template-columns:repeat(2,clamp(120px,34vw,135px)); justify-content:center; gap:12px; }
+  .pj-gallery[data-count="2"] .pj-fig img{ height:auto; border-radius:6px; }
+  .pj-gallery[data-count="2"] figcaption{ font-size:.72rem; line-height:1.6; }
+}

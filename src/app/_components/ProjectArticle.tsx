@@ -83,7 +83,7 @@ function groupImages(blocks: ProjectBlock[]): (ProjectBlock | { type: "gallery";
 
 function Figure({ img, alt, preview }: { img: Img; alt: string; preview: boolean }) {
   return (
-    <figure className="pj-fig" data-hidden={img.hidden ? "yes" : undefined}>
+    <figure className="pj-fig" data-hidden={img.hidden ? "yes" : undefined} data-layout={img.layout}>
       {img.url ? (
         <div className="pj-fig__frame">
           {/* eslint-disable-next-line @next/next/no-img-element */}

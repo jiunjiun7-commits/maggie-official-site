@@ -292,9 +292,10 @@ export default function ProjectEditor({ initial }: { initial: Project }) {
                         />
                       </label>
                       {block.url ? <button className="pja-linkbtn" onClick={() => updateBlock(i, { url: "", licensed: false })} type="button">移除圖片（保留預留框）</button> : null}
-                      <select aria-label="圖片寬度" onChange={(e) => updateBlock(i, { layout: e.target.value as "full" | "half" })} value={block.layout}>
+                      <select aria-label="圖片寬度" onChange={(e) => updateBlock(i, { layout: e.target.value as "full" | "half" | "small" })} value={block.layout}>
                         <option value="full">全寬</option>
                         <option value="half">半寬（連續兩張並排）</option>
+                        <option value="small">置中小圖（電腦版最大 600px，適合解析度較低的照片）</option>
                       </select>
                     </div>
                     <label className="pja-check pja-license">

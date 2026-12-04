@@ -21,7 +21,7 @@ export type ProjectBlock =
    * licensed＝Maggie 已確認這張圖可以公開；沒勾的圖不會出現在正式頁面。
    * hidden＝正式頁面隱藏這個區塊（例如只供排版參考的街景截圖）；隱藏的區塊不會擋發布。
    */
-  | { type: "img"; url: string; caption: string; licensed: boolean; hidden: boolean; layout: "full" | "half" }
+  | { type: "img"; url: string; caption: string; licensed: boolean; hidden: boolean; layout: "full" | "half" | "small" }
   /** 清單。grid＝編號卡片圖表（例如研究範疇），bullet＝一般條列。 */
   | { type: "list"; style: "grid" | "bullet"; title: string; items: string[] }
   /** timeline＝黑底專案歷程時間軸（整條橫跨版面），steps＝文章中的步驟卡。 */
@@ -121,7 +121,7 @@ function normalizeBlock(raw: unknown): ProjectBlock | null {
       caption: text(block.caption, 120),
       licensed: Boolean(url) && block.licensed === true,
       hidden: block.hidden === true,
-      layout: block.layout === "half" ? "half" : "full"
+      layout: block.layout === "half" || block.layout === "small" ? block.layout : "full"
     };
   }
   if (block.type === "list") {
