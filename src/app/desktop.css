@@ -218,8 +218,6 @@
   .foot__legal{ margin-top:56px; }
 
   /* ---------- 子頁面（/projects） ---------- */
-  .pj-layout{ grid-template-columns:minmax(0,760px) 340px; justify-content:center; gap:clamp(64px,7vw,140px); }
-  .pj-hero__grid{ gap:clamp(56px,6vw,140px); }
   .pj-listhero__sub{ font-size:1.1rem; }
 }
 

@@ -9,10 +9,24 @@ export type ProjectStatus = "draft" | "published";
 
 export type ProjectStat = { value: string; label: string };
 
+/** 時間軸／步驟卡的一個節點 */
+export type ProjectStep = { label: string; title: string; text: string };
+
 export type ProjectBlock =
+  /** 章節標題。寫成「01｜標題」時，前台會把編號放大顯示。 */
   | { type: "h2"; text: string }
   | { type: "p"; text: string }
-  | { type: "img"; url: string; caption: string };
+  /**
+   * 圖片。url 空白＝排版預留框（只在後台預覽出現）。
+   * licensed＝Maggie 已確認這張圖可以公開；沒勾的圖不會出現在正式頁面，也無法發布。
+   */
+  | { type: "img"; url: string; caption: string; licensed: boolean; layout: "full" | "half" }
+  /** 清單。grid＝編號卡片圖表（例如研究範疇），bullet＝一般條列。 */
+  | { type: "list"; style: "grid" | "bullet"; title: string; items: string[] }
+  /** timeline＝黑底專案歷程時間軸（整條橫跨版面），steps＝文章中的步驟卡。 */
+  | { type: "timeline"; style: "timeline" | "steps"; title: string; items: ProjectStep[] }
+  /** 引言／結語，可署名。 */
+  | { type: "quote"; text: string; author: string };
 
 export type ProjectMedia = { outlet: string; title: string; url: string };
 
@@ -20,16 +34,28 @@ export type Project = {
   id: string;
   slug: string;
   status: ProjectStatus;
+  /** 專案編號，例如 PROJECT 001 */
+  code: string;
   title: string;
+  subtitle: string;
+  /** 專案名稱（較正式的案名），例如「北高雄巨蛋商圈大型土地資產服務」 */
+  projectName: string;
   category: string;
+  categoryEn: string;
   caseStatus: string;
   location: string;
   period: string;
   coverUrl: string;
+  /** 封面已確認授權可公開 */
+  coverLicensed: boolean;
   summary: string;
   stats: ProjectStat[];
+  /** 數據下方的附註，例如「媒體報導金額不代表實際成交價格」 */
+  statsNote: string;
   body: ProjectBlock[];
   media: ProjectMedia[];
+  /** 文章底部的個別說明（另外還會固定顯示 PROJECT_DISCLAIMER） */
+  footnote: string;
   featured: boolean;
   featuredOrder: number;
   /** 首頁「一大兩小」版型的大卡（主打專案）。同一時間只會有一篇。 */
@@ -86,8 +112,31 @@ function normalizeBlock(raw: unknown): ProjectBlock | null {
   if (block.type === "p") return { type: "p", text: longText(block.text, 6000) };
   if (block.type === "img") {
     const url = safeImageUrl(block.url);
-    return url ? { type: "img", url, caption: text(block.caption, 120) } : null;
+    return {
+      type: "img",
+      url,
+      caption: text(block.caption, 120),
+      licensed: Boolean(url) && block.licensed === true,
+      layout: block.layout === "half" ? "half" : "full"
+    };
   }
+  if (block.type === "list") {
+    const items = Array.isArray(block.items) ? block.items.map((item) => text(item, 80)).filter(Boolean).slice(0, 24) : [];
+    return { type: "list", style: block.style === "bullet" ? "bullet" : "grid", title: text(block.title, 60), items };
+  }
+  if (block.type === "timeline") {
+    const items = Array.isArray(block.items)
+      ? block.items
+          .map((raw) => {
+            const step = (raw || {}) as Record<string, unknown>;
+            return { label: text(step.label, 20), title: text(step.title, 40), text: longText(step.text, 400).trim() };
+          })
+          .filter((step) => step.label || step.title || step.text)
+          .slice(0, 12)
+      : [];
+    return { type: "timeline", style: block.style === "steps" ? "steps" : "timeline", title: text(block.title, 60), items };
+  }
+  if (block.type === "quote") return { type: "quote", text: longText(block.text, 300), author: text(block.author, 40) };
   return null;
 }
 
@@ -97,16 +146,23 @@ export function blankProject(): Project {
     id: "",
     slug: "",
     status: "draft",
+    code: "",
     title: "",
+    subtitle: "",
+    projectName: "",
     category: "",
+    categoryEn: "",
     caseStatus: "",
     location: "",
     period: "",
     coverUrl: "",
+    coverLicensed: false,
     summary: "",
     stats: [{ value: "", label: "" }],
+    statsNote: "",
     body: [{ type: "p", text: "" }],
     media: [],
+    footnote: "",
     featured: false,
     featuredOrder: 1,
     spotlight: false,
@@ -152,16 +208,23 @@ export function normalizeProject(raw: unknown): Project {
     id: text(input.id, 64),
     slug: text(input.slug, 80).toLowerCase().replace(/^-+|-+$/g, ""),
     status: input.status === "published" ? "published" : "draft",
+    code: text(input.code, 24),
     title: text(input.title, 80),
+    subtitle: text(input.subtitle, 60),
+    projectName: text(input.projectName, 60),
     category: text(input.category, 20),
+    categoryEn: text(input.categoryEn, 40),
     caseStatus: text(input.caseStatus, 20),
     location: text(input.location, 40),
     period: text(input.period, 40),
     coverUrl: safeImageUrl(input.coverUrl),
+    coverLicensed: Boolean(safeImageUrl(input.coverUrl)) && input.coverLicensed === true,
     summary: text(input.summary, 200),
     stats,
+    statsNote: text(input.statsNote, 120),
     body,
     media,
+    footnote: longText(input.footnote, 400).trim(),
     featured: input.featured === true,
     // 主打一定也是首頁精選
     spotlight: input.featured === true && input.spotlight === true,
@@ -184,6 +247,10 @@ export function validateProject(project: Project): string | null {
     if (!project.slug) return "發布前請填寫自訂網址。";
     if (!project.coverUrl) return "發布前請上傳封面圖片。";
     if (!project.summary) return "發布前請填寫專案摘要。";
+    if (!project.coverLicensed) return "封面圖片尚未勾選「已確認授權，可公開」，無法發布。";
+    const images = project.body.filter((b): b is Extract<ProjectBlock, { type: "img" }> => b.type === "img");
+    if (images.some((img) => !img.url)) return "文章裡還有空白的圖片預留框，請上傳圖片或刪除後再發布。";
+    if (images.some((img) => !img.licensed)) return "文章裡有圖片尚未勾選「已確認授權，可公開」，無法發布。";
   }
   return null;
 }
@@ -230,6 +297,17 @@ export function parseInline(source: string): InlinePart[] {
   }
   if (last < source.length) parts.push({ kind: "text", value: source.slice(last) });
   return parts;
+}
+
+/** 「01｜標題」拆成編號與標題；沒有編號就回傳 null。 */
+export function splitChapter(source: string): { no: string; title: string } | null {
+  const match = /^\s*(\d{1,3})\s*[｜|]\s*(.+)$/.exec(source);
+  return match ? { no: match[1], title: match[2] } : null;
+}
+
+/** 正式頁面只顯示已確認授權的圖片；後台預覽則全部顯示（含預留框）。 */
+export function publicBody(project: Project): ProjectBlock[] {
+  return project.body.filter((b) => b.type !== "img" || (b.url && b.licensed));
 }
 
 /** 列表與 SEO 用的純文字摘要。 */

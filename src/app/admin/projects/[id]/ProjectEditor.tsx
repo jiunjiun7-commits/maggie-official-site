@@ -10,8 +10,20 @@ import {
   type Project,
   type ProjectBlock,
   type ProjectMedia,
-  type ProjectStat
+  type ProjectStat,
+  type ProjectStep
 } from "@/lib/projects";
+
+const BLOCK_NAMES: Record<ProjectBlock["type"], string> = {
+  h2: "章節標題",
+  p: "段落",
+  img: "圖片",
+  list: "清單／研究範疇圖表",
+  timeline: "時間軸／步驟卡",
+  quote: "引言／結語"
+};
+
+const emptyStep = (): ProjectStep => ({ label: "", title: "", text: "" });
 
 const SITE = "www.maggie-realty.com";
 
@@ -160,32 +172,50 @@ export default function ProjectEditor({ initial }: { initial: Project }) {
         <div className="pja-main">
           <section className="pja-panel">
             <h2>基本資料</h2>
+            <div className="pja-row2">
+              <label>
+                專案編號（選填）
+                <input maxLength={24} onChange={(e) => update({ code: e.target.value })} placeholder="例如：PROJECT 001" value={project.code} />
+              </label>
+              <label>
+                專案名稱（選填）
+                <input maxLength={60} onChange={(e) => update({ projectName: e.target.value })} placeholder="較正式的案名" value={project.projectName} />
+              </label>
+            </div>
             <label>
-              專案標題 <i>*</i>
+              文章主標題 <i>*</i>
               <input maxLength={80} onChange={(e) => update({ title: e.target.value })} placeholder="例如：美術館特區 ○○社區 換屋規劃" value={project.title} />
+            </label>
+            <label>
+              副標題（選填）
+              <input maxLength={60} onChange={(e) => update({ subtitle: e.target.value })} value={project.subtitle} />
             </label>
             <div className="pja-row2">
               <label>
-                分類
+                中文分類
                 <input list="pja-cat" maxLength={20} onChange={(e) => update({ category: e.target.value })} value={project.category} />
                 <datalist id="pja-cat">{CATEGORY_SUGGESTIONS.map((c) => <option key={c} value={c} />)}</datalist>
               </label>
+              <label>
+                英文分類（選填）
+                <input maxLength={40} onChange={(e) => update({ categoryEn: e.target.value })} placeholder="例如：LAND & ASSET DEVELOPMENT" value={project.categoryEn} />
+              </label>
+            </div>
+            <div className="pja-row2">
               <label>
                 案件狀態
                 <input list="pja-status" maxLength={20} onChange={(e) => update({ caseStatus: e.target.value })} value={project.caseStatus} />
                 <datalist id="pja-status">{CASE_STATUS_SUGGESTIONS.map((c) => <option key={c} value={c} />)}</datalist>
               </label>
-            </div>
-            <div className="pja-row2">
               <label>
-                地點／區域（選填）
-                <input maxLength={40} onChange={(e) => update({ location: e.target.value })} placeholder="例如：高雄市鼓山區" value={project.location} />
-              </label>
-              <label>
-                服務期間（選填）
-                <input maxLength={40} onChange={(e) => update({ period: e.target.value })} placeholder="例如：2025.03 – 2025.10" value={project.period} />
+                專案年份／服務期間（選填）
+                <input maxLength={40} onChange={(e) => update({ period: e.target.value })} placeholder="例如：2025" value={project.period} />
               </label>
             </div>
+            <label>
+              地點／區域（選填）
+              <input maxLength={40} onChange={(e) => update({ location: e.target.value })} placeholder="例如：高雄市鼓山區" value={project.location} />
+            </label>
             <label>
               專案摘要（卡片與搜尋結果會用到，{project.summary.length}/200）
               <textarea maxLength={200} onChange={(e) => update({ summary: e.target.value })} rows={3} value={project.summary} />
@@ -204,15 +234,22 @@ export default function ProjectEditor({ initial }: { initial: Project }) {
             {project.stats.length < MAX_STATS ? (
               <button className="pja-add" onClick={() => setStats([...project.stats, { value: "", label: "" }])} type="button">＋ 新增一組數據</button>
             ) : null}
+            <label>
+              數據附註（選填，顯示在文章主視覺數據下方）
+              <input maxLength={120} onChange={(e) => update({ statsNote: e.target.value })} placeholder="例如：媒體報導之銷售金額不代表實際成交價格" value={project.statsNote} />
+            </label>
           </section>
 
           <section className="pja-panel">
             <h2>完整文章內容</h2>
-            <p className="pja-hint">段落內可以選取文字後按「連結」或「粗體」。也可以直接輸入：連結 <code>[文字](https://網址)</code>、粗體 <code>**文字**</code>。</p>
+            <p className="pja-hint">
+              段落內可以選取文字後按「連結」或「粗體」。也可以直接輸入：連結 <code>[文字](https://網址)</code>、粗體 <code>**文字**</code>。
+              章節標題寫成「01｜標題」，前台會把編號放大顯示，章節之間自動米白／淺米交替。
+            </p>
             {project.body.map((block, i) => (
               <div className="pja-block" data-type={block.type} key={i}>
                 <div className="pja-block__bar">
-                  <span>{block.type === "h2" ? "小標題" : block.type === "img" ? "圖片" : "段落"}</span>
+                  <span>{BLOCK_NAMES[block.type]}</span>
                   <span>
                     {block.type === "p" ? (
                       <>
@@ -226,23 +263,97 @@ export default function ProjectEditor({ initial }: { initial: Project }) {
                   </span>
                 </div>
                 {block.type === "h2" ? (
-                  <input className="pja-h2" maxLength={80} onChange={(e) => updateBlock(i, { text: e.target.value })} placeholder="小標題" value={block.text} />
+                  <input className="pja-h2" maxLength={80} onChange={(e) => updateBlock(i, { text: e.target.value })} placeholder="例如：01｜一份源自日常服務的信任" value={block.text} />
                 ) : null}
                 {block.type === "p" ? (
                   <textarea id={`pja-block-${i}`} onChange={(e) => updateBlock(i, { text: e.target.value })} placeholder="輸入段落內容" rows={5} value={block.text} />
                 ) : null}
                 {block.type === "img" ? (
                   <div className="pja-imgblock">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img alt="" src={block.url} />
-                    <input maxLength={120} onChange={(e) => updateBlock(i, { caption: e.target.value })} placeholder="圖片說明（選填）" value={block.caption} />
+                    {block.url ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img alt="" src={block.url} />
+                    ) : (
+                      <div className="pja-slot">圖片預留框：前台預覽會顯示框線與說明文字，正式頁面不會出現。</div>
+                    )}
+                    <input maxLength={120} onChange={(e) => updateBlock(i, { caption: e.target.value })} placeholder="圖片說明（預留框會顯示這段文字）" value={block.caption} />
+                    <div className="pja-inline">
+                      <label className="pja-file pja-file--sm">
+                        {block.url ? "更換圖片" : "上傳圖片"}
+                        <input
+                          accept="image/jpeg,image/png,image/webp"
+                          disabled={Boolean(busy)}
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            e.target.value = "";
+                            void handleUpload(file, (url) => updateBlock(i, { url, licensed: false }));
+                          }}
+                          type="file"
+                        />
+                      </label>
+                      {block.url ? <button className="pja-linkbtn" onClick={() => updateBlock(i, { url: "", licensed: false })} type="button">移除圖片（保留預留框）</button> : null}
+                      <select aria-label="圖片寬度" onChange={(e) => updateBlock(i, { layout: e.target.value as "full" | "half" })} value={block.layout}>
+                        <option value="full">全寬</option>
+                        <option value="half">半寬（連續兩張並排）</option>
+                      </select>
+                    </div>
+                    <label className="pja-check pja-license">
+                      <input checked={block.licensed} disabled={!block.url} onChange={(e) => updateBlock(i, { licensed: e.target.checked })} type="checkbox" />
+                      已確認授權、已去識別化，可以公開
+                    </label>
+                  </div>
+                ) : null}
+                {block.type === "list" ? (
+                  <div className="pja-sub">
+                    <div className="pja-row2">
+                      <select aria-label="清單樣式" onChange={(e) => updateBlock(i, { style: e.target.value as "grid" | "bullet" })} value={block.style}>
+                        <option value="grid">研究範疇圖表（編號卡片）</option>
+                        <option value="bullet">一般條列</option>
+                      </select>
+                      <input maxLength={60} onChange={(e) => updateBlock(i, { title: e.target.value })} placeholder="圖表標題（選填）" value={block.title} />
+                    </div>
+                    <textarea onChange={(e) => updateBlock(i, { items: e.target.value.split("\n") })} placeholder="一行一項" rows={6} value={block.items.join("\n")} />
+                  </div>
+                ) : null}
+                {block.type === "timeline" ? (
+                  <div className="pja-sub">
+                    <div className="pja-row2">
+                      <select aria-label="樣式" onChange={(e) => updateBlock(i, { style: e.target.value as "timeline" | "steps" })} value={block.style}>
+                        <option value="timeline">黑底專案歷程時間軸（橫跨版面）</option>
+                        <option value="steps">文章內步驟卡</option>
+                      </select>
+                      <input maxLength={60} onChange={(e) => updateBlock(i, { title: e.target.value })} placeholder="標題（選填）" value={block.title} />
+                    </div>
+                    {block.items.map((step, j) => {
+                      const setItems = (items: ProjectStep[]) => updateBlock(i, { items });
+                      const setStep = (patch: Partial<ProjectStep>) => setItems(block.items.map((s, k) => (k === j ? { ...s, ...patch } : s)));
+                      return (
+                        <div className="pja-step" key={j}>
+                          <input aria-label="標籤" maxLength={20} onChange={(e) => setStep({ label: e.target.value })} placeholder="標籤，例如 第一次" value={step.label} />
+                          <input aria-label="標題" maxLength={40} onChange={(e) => setStep({ title: e.target.value })} placeholder="標題" value={step.title} />
+                          <span className="pja-step__tools">
+                            <button aria-label="往上移" disabled={j === 0} onClick={() => setItems(swap(block.items, j, -1))} type="button">↑</button>
+                            <button aria-label="往下移" disabled={j === block.items.length - 1} onClick={() => setItems(swap(block.items, j, 1))} type="button">↓</button>
+                            <button aria-label="刪除" className="pja-icon" onClick={() => setItems(block.items.filter((_, k) => k !== j))} type="button">×</button>
+                          </span>
+                          <textarea aria-label="說明" onChange={(e) => setStep({ text: e.target.value })} placeholder="說明（選填）" rows={2} value={step.text} />
+                        </div>
+                      );
+                    })}
+                    <button className="pja-add" onClick={() => updateBlock(i, { items: [...block.items, emptyStep()] })} type="button">＋ 新增節點</button>
+                  </div>
+                ) : null}
+                {block.type === "quote" ? (
+                  <div className="pja-sub">
+                    <textarea onChange={(e) => updateBlock(i, { text: e.target.value })} placeholder="引言內容" rows={2} value={block.text} />
+                    <input maxLength={40} onChange={(e) => updateBlock(i, { author: e.target.value })} placeholder="署名（選填），例如 Maggie Lin 林俞君" value={block.author} />
                   </div>
                 ) : null}
               </div>
             ))}
             <div className="pja-addrow">
+              <button className="pja-add" onClick={() => addBlock({ type: "h2", text: "" })} type="button">＋ 章節標題</button>
               <button className="pja-add" onClick={() => addBlock({ type: "p", text: "" })} type="button">＋ 段落</button>
-              <button className="pja-add" onClick={() => addBlock({ type: "h2", text: "" })} type="button">＋ 小標題</button>
               <label className="pja-add pja-add--file">
                 ＋ 圖片
                 <input
@@ -251,11 +362,16 @@ export default function ProjectEditor({ initial }: { initial: Project }) {
                   onChange={(e) => {
                     const file = e.target.files?.[0];
                     e.target.value = "";
-                    void handleUpload(file, (url) => addBlock({ type: "img", url, caption: "" }));
+                    void handleUpload(file, (url) => addBlock({ type: "img", url, caption: "", licensed: false, layout: "full" }));
                   }}
                   type="file"
                 />
               </label>
+              <button className="pja-add" onClick={() => addBlock({ type: "img", url: "", caption: "", licensed: false, layout: "full" })} type="button">＋ 圖片預留框</button>
+              <button className="pja-add" onClick={() => addBlock({ type: "list", style: "grid", title: "", items: [] })} type="button">＋ 研究範疇圖表</button>
+              <button className="pja-add" onClick={() => addBlock({ type: "timeline", style: "steps", title: "", items: [emptyStep(), emptyStep(), emptyStep()] })} type="button">＋ 步驟卡</button>
+              <button className="pja-add" onClick={() => addBlock({ type: "timeline", style: "timeline", title: "", items: [emptyStep(), emptyStep(), emptyStep()] })} type="button">＋ 專案時間軸</button>
+              <button className="pja-add" onClick={() => addBlock({ type: "quote", text: "", author: "" })} type="button">＋ 引言</button>
             </div>
           </section>
 
@@ -270,6 +386,12 @@ export default function ProjectEditor({ initial }: { initial: Project }) {
               </div>
             ))}
             <button className="pja-add" onClick={() => setMedia([...project.media, { outlet: "", title: "", url: "" }])} type="button">＋ 新增報導連結</button>
+            <p className="pja-hint">只放外部連結，前台會做成新聞連結卡片，不轉載報導圖片與全文。</p>
+          </section>
+
+          <section className="pja-panel">
+            <h2>文章底部說明 <small>顯示在媒體報導下方，另外固定附上「非成交實績」說明</small></h2>
+            <textarea maxLength={400} onChange={(e) => update({ footnote: e.target.value })} placeholder="例如：本文為 2025 年實際參與之歷史服務經歷，非個人成交實績，亦非現行銷售廣告。" rows={3} value={project.footnote} />
           </section>
         </div>
 
@@ -280,7 +402,7 @@ export default function ProjectEditor({ initial }: { initial: Project }) {
               <div className="pja-cover">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img alt="封面" src={project.coverUrl} />
-                <button className="pja-danger" onClick={() => update({ coverUrl: "" })} type="button">移除封面</button>
+                <button className="pja-danger" onClick={() => update({ coverUrl: "", coverLicensed: false })} type="button">移除封面</button>
               </div>
             ) : <div className="pja-cover pja-cover--empty">尚未上傳</div>}
             <label className="pja-file">
@@ -291,11 +413,16 @@ export default function ProjectEditor({ initial }: { initial: Project }) {
                 onChange={(e) => {
                   const file = e.target.files?.[0];
                   e.target.value = "";
-                  void handleUpload(file, (url) => update({ coverUrl: url }));
+                  void handleUpload(file, (url) => update({ coverUrl: url, coverLicensed: false }));
                 }}
                 type="file"
               />
             </label>
+            <label className="pja-check pja-license">
+              <input checked={project.coverLicensed} disabled={!project.coverUrl} onChange={(e) => update({ coverLicensed: e.target.checked })} type="checkbox" />
+              已確認授權，可以公開
+            </label>
+            <p className="pja-hint">沒勾選的封面與圖片只會出現在後台預覽，正式頁面不顯示，文章也無法發布。網路截圖（例如街景）請勿勾選。</p>
           </section>
 
           <section className="pja-panel">
@@ -316,6 +443,7 @@ export default function ProjectEditor({ initial }: { initial: Project }) {
               首頁最多顯示 3 篇，文章要「發布」才會出現。有主打專案時，首頁改成「一大兩小」：主打放大卡，其餘兩篇依排序放右側小卡。
               主打同一時間只會有一篇，勾選這篇會自動取消其他篇。
             </p>
+            <a className="button-secondary pja-homeprev" href="/admin/projects/home-preview" rel="noreferrer" target="_blank">首頁預覽（含草稿）</a>
           </section>
 
           <section className="pja-panel">

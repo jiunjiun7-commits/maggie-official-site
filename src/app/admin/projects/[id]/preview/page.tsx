@@ -22,7 +22,7 @@ export default async function PreviewProjectPage({ params }: { params: Promise<{
       </div>
       <SiteHeader current="projects" />
       <main id="main">
-        <ProjectArticle project={project} />
+        <ProjectArticle preview project={project} />
       </main>
       <SiteFooter />
     </>

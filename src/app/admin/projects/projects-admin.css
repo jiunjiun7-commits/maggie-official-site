@@ -126,3 +126,26 @@
   .pja-row > :nth-child(6) { grid-column: 2 / -1; }
 }
 .pja-badge--lead { margin-left: 8px; background: var(--gold-500); color: var(--navy-950); }
+
+/* ---------- 專案文章：進階區塊 ---------- */
+.pja-block[data-type="list"],
+.pja-block[data-type="timeline"],
+.pja-block[data-type="quote"] { border-left: 3px solid #6f6250; }
+.pja-sub { display: grid; gap: 8px; }
+.pja-sub select, .pja-imgblock select { min-height: 38px; }
+.pja-slot {
+  display: grid; place-items: center; min-height: 120px; padding: 16px; text-align: center;
+  border: 1px dashed #6f6250; border-radius: 6px; color: #b9ab8d; font-size: 0.82rem;
+}
+.pja-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pja-file--sm { padding: 6px 12px; font-size: 0.8rem; }
+.pja-linkbtn { background: none; border: 0; color: #c9b78f; text-decoration: underline; cursor: pointer; font-size: 0.8rem; }
+.pja-license { font-size: 0.84rem; color: #e0c583; }
+.pja-step {
+  display: grid; grid-template-columns: 130px minmax(0, 1fr) auto; gap: 8px; align-items: center;
+  padding: 8px; border: 1px solid #26262b; border-radius: 6px;
+}
+.pja-step textarea { grid-column: 1 / -1; }
+.pja-step__tools { display: flex; gap: 4px; }
+.pja-step__tools button { background: none; border: 1px solid #333; color: #bbb; border-radius: 4px; cursor: pointer; padding: 2px 8px; }
+.pja-homeprev { display: inline-block; margin-top: 8px; text-align: center; }

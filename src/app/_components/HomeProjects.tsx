@@ -6,7 +6,7 @@ import { PROJECT_COPY, PROJECT_DISCLAIMER, type Project } from "@/lib/projects";
  * 首頁「專業服務實錄」精選。沒有精選文章時整塊不出現。
  * 手機與平板暫不顯示（CSS 控制），維持既有版面。
  */
-export default function HomeProjects({ projects }: { projects: Project[] }) {
+export default function HomeProjects({ projects, preview = false }: { projects: Project[]; preview?: boolean }) {
   if (!projects.length) return null;
   return (
     <section className="section pj-home" id="projects">
@@ -23,14 +23,14 @@ export default function HomeProjects({ projects }: { projects: Project[] }) {
         {projects[0].spotlight && projects.length > 1 ? (
           // 一大兩小：主打專案放大卡，其餘放右側小卡
           <div className="pj-feature">
-            <ProjectCard project={projects[0]} variant="lead" />
+            <ProjectCard preview={preview} project={projects[0]} variant="lead" />
             <div className="pj-feature__side">
-              {projects.slice(1).map((project) => <ProjectCard key={project.id} project={project} variant="compact" />)}
+              {projects.slice(1).map((project) => <ProjectCard key={project.id} preview={preview} project={project} variant="compact" />)}
             </div>
           </div>
         ) : (
           <div className="pj-grid">
-            {projects.map((project) => <ProjectCard key={project.id} project={project} />)}
+            {projects.map((project) => <ProjectCard key={project.id} preview={preview} project={project} />)}
           </div>
         )}
         <div className="pj-foot">
