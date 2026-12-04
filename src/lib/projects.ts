@@ -49,6 +49,8 @@ export type Project = {
   coverUrl: string;
   /** 封面已確認授權可公開 */
   coverLicensed: boolean;
+  /** 封面圖片說明，例如「土地開發概念示意圖，非實際基地規劃」；顯示在主視覺與首頁卡片上 */
+  coverCaption: string;
   summary: string;
   stats: ProjectStat[];
   /** 數據下方的附註，例如「媒體報導金額不代表實際成交價格」 */
@@ -159,6 +161,7 @@ export function blankProject(): Project {
     period: "",
     coverUrl: "",
     coverLicensed: false,
+    coverCaption: "",
     summary: "",
     stats: [{ value: "", label: "" }],
     statsNote: "",
@@ -221,6 +224,7 @@ export function normalizeProject(raw: unknown): Project {
     period: text(input.period, 40),
     coverUrl: safeImageUrl(input.coverUrl),
     coverLicensed: Boolean(safeImageUrl(input.coverUrl)) && input.coverLicensed === true,
+    coverCaption: text(input.coverCaption, 60),
     summary: text(input.summary, 200),
     stats,
     statsNote: text(input.statsNote, 120),

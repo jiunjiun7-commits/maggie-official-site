@@ -426,6 +426,10 @@ export default function ProjectEditor({ initial }: { initial: Project }) {
               <input checked={project.coverLicensed} disabled={!project.coverUrl} onChange={(e) => update({ coverLicensed: e.target.checked })} type="checkbox" />
               已確認授權，可以公開
             </label>
+            <label>
+              封面圖片說明（顯示在主視覺與首頁卡片，例如：土地開發概念示意圖，非實際基地規劃）
+              <input maxLength={60} onChange={(e) => update({ coverCaption: e.target.value })} value={project.coverCaption} />
+            </label>
             <p className="pja-hint">沒勾選的封面與圖片只會出現在後台預覽，正式頁面不顯示，文章也無法發布。網路截圖（例如街景）請勿勾選。</p>
           </section>
 

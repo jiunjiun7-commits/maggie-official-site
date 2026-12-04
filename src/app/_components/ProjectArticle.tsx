@@ -189,6 +189,7 @@ export default function ProjectArticle({ project, related = [], preview = false 
             <span className="pj-hero__ph">封面照片預留（建議大型橫式照片）</span>
           ) : null}
         </div>
+        {showCover && project.coverCaption ? <p className="pj-hero__capt">{project.coverCaption}</p> : null}
         {preview && showCover && !project.coverLicensed ? <span className="pj-unlicensed pj-unlicensed--hero">封面未確認授權・僅供排版參考</span> : null}
         <div className="wrap pj-hero__inner">
           <nav aria-label="頁面路徑" className="pj-crumb">

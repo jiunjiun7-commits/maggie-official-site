@@ -392,3 +392,14 @@
 .pj-unlicensed--hidden{ background:rgba(60,60,66,.92); }
 /* 首頁只有兩篇且沒有主打時：兩欄，不留第三格空位 */
 .pj-home .pj-grid[data-count="2"]{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+
+/* 封面圖片說明（例如「概念示意圖，非實際基地規劃」） */
+.pj-hero__capt{
+  position:absolute; right:clamp(16px,3vw,40px); bottom:14px; z-index:2; margin:0;
+  font-size:.74rem; letter-spacing:.06em; color:rgba(242,240,234,.62); text-shadow:0 1px 3px rgba(0,0,0,.6);
+}
+.pj-card__capt{
+  position:absolute; right:12px; bottom:10px; z-index:1; padding:3px 8px; border-radius:3px;
+  background:rgba(11,11,12,.6); color:rgba(242,240,234,.82); font-size:.7rem; letter-spacing:.04em;
+}
+.pj-card--lead .pj-card__capt{ bottom:auto; top:62px; right:18px; }

@@ -34,6 +34,7 @@ export default function ProjectCard({
         ) : null}
         {project.category ? <span className="pj-card__cat">{project.category}</span> : null}
         {variant === "lead" ? <span className="pj-card__lead">主打專案</span> : null}
+        {showCover && project.coverCaption ? <span className="pj-card__capt">{project.coverCaption}</span> : null}
         {preview && showCover && !project.coverLicensed ? <span className="pj-unlicensed">未確認授權・僅供排版參考</span> : null}
       </div>
       <div className="pj-card__body">
