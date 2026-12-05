@@ -195,7 +195,7 @@ export default function ProjectArticle({ project, related = [], preview = false 
           <nav aria-label="頁面路徑" className="pj-crumb">
             <Link href="/">首頁</Link>
             <span aria-hidden="true">/</span>
-            <Link href="/projects">專業服務實錄</Link>
+            <Link href="/projects">不動產專業札記</Link>
           </nav>
           {project.code || project.categoryEn ? (
             <p className="pj-hero__code">
@@ -321,7 +321,7 @@ export default function ProjectArticle({ project, related = [], preview = false 
         <section className="pj-related">
           <div className="wrap">
             <div className="pj-related__head">
-              <h2>其他服務實錄</h2>
+              <h2>其他文章</h2>
               <Link href="/projects">查看全部 →</Link>
             </div>
             <div className="pj-grid">

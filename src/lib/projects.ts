@@ -71,14 +71,14 @@ export type Project = {
 };
 
 /** 前台每個出現專案的地方都要放這句，避免被誤認成成交實績。（文案由 Maggie 定稿，2026/12/03） */
-export const PROJECT_DISCLAIMER = "本專區記錄本人實際參與之不動產服務經歷，非全數為成交案件，亦不列入成交實績統計。";
+export const PROJECT_DISCLAIMER = "本專區文章為個人專業分享與服務經歷紀錄，不代表成交實績，亦非銷售廣告。";
 
-/** 專業服務實錄的品牌文案（Maggie 定稿，2026/12/03）。首頁區塊與 /projects 共用，改這裡就會一起更新。 */
+/** 不動產專業札記的品牌文案（Maggie 定稿，2026/12/05 由「專業服務實錄」改名）。首頁區塊與 /projects 共用，改這裡就會一起更新。 */
 export const PROJECT_COPY = {
-  eyebrow: "PROJECTS & CASE STUDIES",
-  title: "專業服務實錄",
+  eyebrow: "INSIGHTS & STORIES",
+  title: "不動產專業札記",
   tagline: "每一份委託，都是一份責任。",
-  intro: "從住宅買賣、商用不動產到大型土地資產，記錄每一次專業分析、資源整合與客戶服務的歷程。",
+  intro: "分享市場觀察、不動產知識、服務心得與職涯成長，記錄我在每一次服務中的思考與學習。",
   closing: "專業的價值，不只體現在成交的那一刻。"
 } as const;
 

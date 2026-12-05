@@ -10,10 +10,10 @@ import "../desktop.css";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "專業服務實錄",
+  title: "不動產專業札記",
   description: `${PROJECT_COPY.tagline}${PROJECT_COPY.intro}`,
   alternates: { canonical: "/projects" },
-  openGraph: { title: "專業服務實錄｜林俞君 Maggie", url: "/projects", type: "website" }
+  openGraph: { title: "不動產專業札記｜林俞君 Maggie", url: "/projects", type: "website" }
 };
 
 export default async function ProjectsPage() {

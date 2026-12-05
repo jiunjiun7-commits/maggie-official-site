@@ -30,7 +30,7 @@ export default function ProjectList({ initial, loadError }: { initial: Project[]
       <div className="admin-heading">
         <div>
           <h1>專案文章管理</h1>
-          <p>前台「專業服務實錄」的文章。這裡記錄服務經歷，跟成交戰績分開，不會算進成交件數與金額。</p>
+          <p>前台「不動產專業札記」的文章：市場觀察、不動產知識、服務心得等。跟成交戰績分開，不會算進成交件數與金額。數據、時間軸等專案欄位都是選填。</p>
         </div>
         <Link className="button" href="/admin/projects/new">＋ 新增文章</Link>
       </div>

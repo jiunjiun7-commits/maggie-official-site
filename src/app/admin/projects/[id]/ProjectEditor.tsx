@@ -438,7 +438,7 @@ export default function ProjectEditor({ initial }: { initial: Project }) {
             <h2>首頁精選</h2>
             <label className="pja-check">
               <input checked={project.featured} onChange={(e) => update({ featured: e.target.checked, spotlight: e.target.checked && project.spotlight })} type="checkbox" />
-              放在首頁「專業服務實錄」
+              放在首頁「不動產專業札記」
             </label>
             <label>
               排序（數字小的在前）
@@ -446,10 +446,10 @@ export default function ProjectEditor({ initial }: { initial: Project }) {
             </label>
             <label className="pja-check">
               <input checked={project.spotlight} disabled={!project.featured} onChange={(e) => update({ spotlight: e.target.checked })} type="checkbox" />
-              設為主打專案（首頁大卡）
+              設為精選文章（首頁大卡）
             </label>
             <p className="pja-hint">
-              首頁最多顯示 3 篇，文章要「發布」才會出現。有主打專案時，首頁改成「一大兩小」：主打放大卡，其餘兩篇依排序放右側小卡。
+              首頁最多顯示 3 篇，文章要「發布」才會出現。有精選文章時，首頁改成「一大兩小」：精選放大卡，其餘兩篇依排序放右側小卡。
               主打同一時間只會有一篇，勾選這篇會自動取消其他篇。
             </p>
             <a className="button-secondary pja-homeprev" href="/admin/projects/home-preview" rel="noreferrer" target="_blank">首頁預覽（含草稿）</a>

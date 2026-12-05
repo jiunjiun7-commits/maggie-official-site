@@ -18,7 +18,7 @@ export default function HomeProjects({ projects, preview = false }: { projects: 
             <p className="pj-tagline">{PROJECT_COPY.tagline}</p>
             <p className="pj-home__sub">{PROJECT_COPY.intro}</p>
           </div>
-          <Link className="btn btn--ghost pj-home__all" href="/projects">查看全部專案 <span aria-hidden="true">→</span></Link>
+          <Link className="btn btn--ghost pj-home__all" href="/projects">閱覽所有文章 <span aria-hidden="true">→</span></Link>
         </div>
         {projects.length === 1 ? (
           // 只有一篇精選：單篇大卡橫跨整排，不留空白卡位

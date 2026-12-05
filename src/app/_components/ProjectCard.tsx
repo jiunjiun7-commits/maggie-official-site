@@ -33,7 +33,7 @@ export default function ProjectCard({
           <span className="pj-card__ph">封面照片預留</span>
         ) : null}
         {project.category ? <span className="pj-card__cat">{project.category}</span> : null}
-        {variant === "lead" ? <span className="pj-card__lead">主打專案</span> : null}
+        {variant === "lead" ? <span className="pj-card__lead">精選文章</span> : null}
         {showCover && project.coverCaption ? <span className="pj-card__capt">{project.coverCaption}</span> : null}
         {preview && showCover && !project.coverLicensed ? <span className="pj-unlicensed">未確認授權・僅供排版參考</span> : null}
       </div>
@@ -53,7 +53,7 @@ export default function ProjectCard({
         ) : null}
         {variant === "lead" && project.statsNote ? <p className="pj-card__note">＊{project.statsNote}</p> : null}
         <p className="pj-card__sum">{project.summary}</p>
-        <span className="pj-card__more">閱讀完整專案 <span aria-hidden="true">→</span></span>
+        <span className="pj-card__more">閱讀全文 <span aria-hidden="true">→</span></span>
       </div>
     </Link>
   );

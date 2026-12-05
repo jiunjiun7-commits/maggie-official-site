@@ -533,7 +533,7 @@ export default async function HomeView({ previewProjects }: { previewProjects?: 
             <a href="#about">關於我</a>
             <a href="#area">服務區域</a>
             <a href="#record">戰績</a>
-            <Link className="nav__desk-only" href="/projects">專業服務實錄</Link>
+            <Link className="nav__desk-only" href="/projects">專業札記</Link>
             <a href="#service">服務項目</a>
             <Link data-track="book_footer" href="/card/booking">線上預約</Link>
             <Link href="/card">電子名片</Link>

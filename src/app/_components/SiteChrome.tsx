@@ -49,7 +49,7 @@ export function SiteFooter() {
             <Link href="/#about">關於我</Link>
             <Link href="/#area">服務區域</Link>
             <Link href="/#record">戰績</Link>
-            <Link href="/projects">專業服務實錄</Link>
+            <Link href="/projects">專業札記</Link>
             <Link href="/#service">服務項目</Link>
             <Link data-track="book_footer" href="/card/booking">線上預約</Link>
           </nav>
